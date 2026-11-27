@@ -1,0 +1,89 @@
+import { EVENT } from "../data/event";
+import { Reveal } from "./Reveal";
+
+function CandeLight() {
+  return (
+    <div className="flex justify-center gap-6 mb-8">
+      {[0,1,2].map(i => (
+        <div key={i} className="flex flex-col items-center">
+          {/* Flame */}
+          <div className="animate-flicker" style={{ width: i===1?'14px':'10px' }}>
+            <svg viewBox="0 0 14 22" className="w-full">
+              <ellipse cx="7" cy="8" rx={i===1?5:3.5} ry={i===1?8:6} fill="#E8C97A" opacity="0.9"/>
+              <ellipse cx="7" cy="10" rx={i===1?3:2} ry={i===1?5:4} fill="#F5EDD6" opacity="0.6"/>
+            </svg>
+          </div>
+          {/* Candle body */}
+          <div className="rounded-sm" style={{
+            width: i===1?'14px':'10px',
+            height: i===1?'70px':'55px',
+            background: 'linear-gradient(180deg, #FEFDF8 0%, #EDE0C0 100%)',
+            border: '1px solid #C9A84C',
+            boxShadow: '1px 1px 4px rgba(0,0,0,0.1)'
+          }}/>
+          {/* Wax drip */}
+          <div style={{width: i===1?'18px':'14px', height:'4px', background:'#EDE0C0', borderRadius:'0 0 4px 4px'}}/>
+        </div>
+      ))}
+    </div>
+  );
+}
+
+export default function ThemeSection() {
+  return (
+    <section className="navy-section px-5 py-20 md:py-28 text-snowWhite relative overflow-hidden">
+      {/* Subtle stars */}
+      {[{top:'10%',left:'5%',s:16},{top:'15%',right:'8%',s:22},{top:'60%',left:'3%',s:12},{top:'75%',right:'5%',s:18}].map((p,i) => (
+        <svg key={i} width={p.s} height={p.s} viewBox="0 0 24 24" className="absolute opacity-30" style={{top:p.top, left:(p as any).left, right:(p as any).right, animation:`twinkle ${1.8+i*0.4}s ${i*0.3}s ease-in-out infinite`}}>
+          <path d="M12 1L14.5 9H23L16.5 14L18.5 22L12 17.5L5.5 22L7.5 14L1 9H9.5L12 1Z" fill="#C9A84C"/>
+        </svg>
+      ))}
+
+      <div className="max-w-2xl mx-auto text-center">
+        <Reveal>
+          <CandeLight />
+
+          <p className="font-sans text-xs tracking-[0.3em] text-gold/70 uppercase mb-3">Tema Perayaan</p>
+
+          {/* Ribbon banner style */}
+          <div className="inline-block mb-6" style={{
+            background:'linear-gradient(135deg, #2451A3 0%, #1B3A6B 50%, #2451A3 100%)',
+            clipPath:'polygon(0% 0%, 100% 0%, 97% 50%, 100% 100%, 0% 100%, 3% 50%)',
+            padding:'10px 48px'
+          }}>
+            <p className="font-script text-snowWhite text-3xl md:text-4xl">{EVENT.theme}</p>
+          </div>
+
+          <p className="font-body italic text-snowWhite/80 text-lg leading-relaxed max-w-lg mx-auto mb-10">
+            {EVENT.subtheme}
+          </p>
+        </Reveal>
+
+        <Reveal delay={0.15}>
+          {/* Gold decorative rule */}
+          <div className="ornament-rule mb-8">
+            <span className="text-gold text-lg">✦</span>
+          </div>
+
+          <p className="font-script text-gold text-2xl mb-5">{EVENT.verseRef}</p>
+
+          <div className="text-left space-y-4 border-l-2 border-gold/50 pl-6 max-w-xl mx-auto">
+            {EVENT.verseText.map((line, i) => (
+              <p key={i} className="font-body italic text-snowWhite/85 text-lg leading-relaxed">{line}</p>
+            ))}
+          </div>
+
+          <div className="mt-10 ornament-rule">
+            <span className="text-gold text-sm">✦ ✦ ✦</span>
+          </div>
+
+          <p className="mt-8 font-body text-snowWhite/70 text-base leading-relaxed max-w-lg mx-auto">
+            Seperti gembala yang meninggalkan sembilan puluh sembilan untuk mencari satu yang hilang —
+            kasih Kristus adalah kasih yang tidak berhenti sampai kita ditemukan dan dibawa pulang.
+            Itulah sukacita Natal kita.
+          </p>
+        </Reveal>
+      </div>
+    </section>
+  );
+}

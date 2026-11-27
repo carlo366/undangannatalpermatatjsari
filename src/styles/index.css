@@ -1,0 +1,235 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: #F5EDD6;
+  color: #0D1F3C;
+  font-family: 'Crimson Text', Georgia, serif;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+
+  .snowfall-flake {
+    animation: none;
+    top: 20%;
+    opacity: 0.25;
+  }
+}
+
+::selection {
+  background: #C9A84C;
+  color: #0D1F3C;
+}
+
+:focus-visible {
+  outline: 2px solid #C9A84C;
+  outline-offset: 3px;
+}
+
+/* Parchment/krem texture subtle */
+.parchment-bg {
+  background-color: #F5EDD6;
+  background-image:
+    radial-gradient(ellipse at 15% 40%, rgba(201,168,76,0.10) 0%, transparent 55%),
+    radial-gradient(ellipse at 85% 70%, rgba(139,26,26,0.06) 0%, transparent 45%),
+    radial-gradient(ellipse at 50% 10%, rgba(30,61,42,0.04) 0%, transparent 40%);
+}
+
+.parchment-dark-bg {
+  background-color: #EDE0C0;
+  background-image:
+    radial-gradient(ellipse at 20% 60%, rgba(201,168,76,0.12) 0%, transparent 50%),
+    radial-gradient(ellipse at 80% 20%, rgba(139,26,26,0.07) 0%, transparent 40%);
+}
+
+.opening-canvas {
+  isolation: isolate;
+}
+
+.opening-canvas::before {
+  position: absolute;
+  z-index: -1;
+  inset: 14px;
+  border: 1px solid rgba(201, 168, 76, 0.32);
+  border-radius: 2px;
+  content: '';
+  pointer-events: none;
+}
+
+.logo-medallion {
+  border: 1px solid rgba(201, 168, 76, 0.45);
+  background: rgba(255, 255, 255, 0.65);
+  box-shadow: 0 8px 24px rgba(13, 31, 60, 0.08), inset 0 0 0 4px rgba(255, 255, 255, 0.45);
+  transition: transform 300ms ease, box-shadow 300ms ease;
+}
+
+.logo-medallion:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 12px 28px rgba(13, 31, 60, 0.14), inset 0 0 0 4px rgba(255, 255, 255, 0.45);
+}
+
+.gallery-photo {
+  transition: box-shadow 350ms ease, border-color 350ms ease;
+}
+
+.gallery-photo:hover {
+  border-color: rgba(201, 168, 76, 0.85);
+  box-shadow: 0 18px 36px rgba(13, 31, 60, 0.16);
+}
+
+.snowfall {
+  position: fixed;
+  z-index: 30;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.snowfall-flake {
+  position: absolute;
+  top: -8px;
+  border-radius: 9999px;
+  background: rgba(255, 255, 255, 0.9);
+  box-shadow: 0 0 7px rgba(255, 255, 255, 0.7);
+  animation: snowfall linear infinite;
+}
+
+@keyframes snowfall {
+  0% { transform: translate3d(0, -8px, 0); opacity: 0; }
+  12% { opacity: 0.65; }
+  85% { opacity: 0.45; }
+  100% { transform: translate3d(24px, 105vh, 0); opacity: 0; }
+}
+
+@keyframes gentleFloat {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-10px); }
+}
+
+.animate-float {
+  animation: gentleFloat 5s ease-in-out infinite;
+}
+
+/* Gold gradient shimmer */
+.gold-text {
+  background: linear-gradient(135deg, #C9A84C 0%, #E8C97A 45%, #A8882E 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* Navy dark section */
+.navy-section {
+  background: linear-gradient(165deg, #0F2347 0%, #1B3A6B 50%, #0F2347 100%);
+}
+
+/* Pine dark section */
+.pine-section {
+  background: linear-gradient(165deg, #0D1F14 0%, #1E3D2A 60%, #0D1F14 100%);
+}
+
+/* Gold border shimmer */
+.border-gold-shimmer {
+  border-image: linear-gradient(90deg, transparent, #C9A84C, #E8C97A, #C9A84C, transparent) 1;
+}
+
+/* Ornament decoration line */
+.ornament-rule {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  color: #C9A84C;
+}
+.ornament-rule::before,
+.ornament-rule::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, #C9A84C, transparent);
+}
+
+/* Ribbon banner style from invitation */
+.ribbon-banner {
+  background: linear-gradient(135deg, #1B3A6B 0%, #2451A3 50%, #1B3A6B 100%);
+  position: relative;
+  clip-path: polygon(0% 0%, 100% 0%, 97% 50%, 100% 100%, 0% 100%, 3% 50%);
+}
+
+/* Stamp frame like on invitation */
+.stamp-frame {
+  border: 3px solid #8B1A1A;
+  box-shadow: 
+    0 0 0 2px #F5EDD6,
+    0 0 0 4px #8B1A1A,
+    0 4px 20px rgba(0,0,0,0.3);
+}
+
+/* Rope lights effect for top decoration */
+.string-lights {
+  position: relative;
+  overflow: hidden;
+}
+
+/* Snowflake float animation */
+@keyframes floatSnow {
+  0% { transform: translateY(0) rotate(0deg); opacity: 0.8; }
+  100% { transform: translateY(-20px) rotate(180deg); opacity: 0.3; }
+}
+
+/* Bell swing */
+@keyframes bellSwing {
+  0%, 100% { transform: rotate(-8deg); }
+  50% { transform: rotate(8deg); }
+}
+
+.animate-bell {
+  animation: bellSwing 2.5s ease-in-out infinite;
+  transform-origin: top center;
+}
+
+/* Candle flicker */
+@keyframes flicker {
+  0%, 100% { opacity: 1; transform: scaleY(1); }
+  25% { opacity: 0.85; transform: scaleY(0.97); }
+  50% { opacity: 0.95; transform: scaleY(1.02); }
+  75% { opacity: 0.88; transform: scaleY(0.98); }
+}
+.animate-flicker {
+  animation: flicker 1.8s ease-in-out infinite;
+  transform-origin: bottom center;
+}
+
+/* Shimmer on gold */
+@keyframes shimmer {
+  0% { background-position: -200% center; }
+  100% { background-position: 200% center; }
+}
+
+/* Star twinkle */
+@keyframes twinkle {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.5; transform: scale(0.85); }
+}
+
+.no-scrollbar::-webkit-scrollbar { display: none; }
+.no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+/* Safe area */
+:root {
+  box-sizing: border-box;
+  padding-top: env(safe-area-inset-top, 0px);
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+}
