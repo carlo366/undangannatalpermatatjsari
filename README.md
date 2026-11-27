@@ -65,6 +65,8 @@ npm run build
 ```
 
 Hasil build ada di folder `dist/`, siap di-deploy ke Vercel.
+`vercel.json` mengatur agar tautan undangan seperti `/i/token` dan `/:nama-tamu`
+tetap membuka aplikasi React saat diakses langsung.
 
 ## Struktur yang disiapkan untuk Tahap 2 (Supabase)
 

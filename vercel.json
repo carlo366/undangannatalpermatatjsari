@@ -1,0 +1,12 @@
+{
+  "rewrites": [
+    {
+      "source": "/i/:token",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/:guestSlug",
+      "destination": "/index.html"
+    }
+  ]
+}
