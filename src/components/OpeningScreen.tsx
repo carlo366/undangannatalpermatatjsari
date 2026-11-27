@@ -1,4 +1,4 @@
-import { motion } from "framer-motion";
+import { motion, useReducedMotion } from "framer-motion";
 import { EVENT } from "../data/event";
 import { useInvitation } from "../lib/InvitationContext";
 import { useMusic } from "../lib/MusicContext";
@@ -53,6 +53,7 @@ function Star({ size = 24, style = {} }: { size?: number; style?: React.CSSPrope
 export default function OpeningScreen({ onOpen }: { onOpen: () => void }) {
   const { guestName } = useInvitation();
   const music = useMusic();
+  const prefersReducedMotion = useReducedMotion();
 
   function handleOpen() {
     music.start();
@@ -65,9 +66,16 @@ export default function OpeningScreen({ onOpen }: { onOpen: () => void }) {
       style={{ background: 'radial-gradient(ellipse at 50% 40%, #fffaf0 0%, #F5EDD6 48%, #E8D9B6 100%)' }}
       exit={{ opacity: 0, transition: { duration: 0.8, ease: "easeInOut" } }}
     >
+      <motion.div
+        aria-hidden="true"
+        className="opening-aura"
+        animate={prefersReducedMotion ? { scale: 1, opacity: 0.5 } : { scale: [0.92, 1.08, 0.92], opacity: [0.42, 0.72, 0.42] }}
+        transition={prefersReducedMotion ? { duration: 0.2 } : { duration: 8, repeat: Infinity, ease: "easeInOut" }}
+      />
+
       {/* Top pine branch decoration */}
       <motion.div 
-        className="relative w-full pt-2"
+        className="relative z-10 w-full pt-2"
         initial={{ y: -40, opacity: 0 }}
         animate={{ y: 0, opacity: 1 }}
         transition={{ duration: 0.8 }}
@@ -90,9 +98,12 @@ export default function OpeningScreen({ onOpen }: { onOpen: () => void }) {
       <Star size={18} style={{ position:'absolute', top: '12%', left: '10%', animation: 'twinkle 2s 0.3s ease-in-out infinite' }} />
       <Star size={28} style={{ position:'absolute', top: '8%', right: '12%', animation: 'twinkle 2.4s ease-in-out infinite' }} />
       <Star size={14} style={{ position:'absolute', top: '20%', right: '8%', animation: 'twinkle 1.8s 0.7s ease-in-out infinite' }} />
+      <Star size={12} style={{ position:'absolute', top: '38%', left: '7%', animation: 'twinkle 2.8s 0.4s ease-in-out infinite' }} />
+      <Star size={16} style={{ position:'absolute', top: '48%', right: '7%', animation: 'twinkle 2.2s 0.9s ease-in-out infinite' }} />
+      <Star size={11} style={{ position:'absolute', bottom: '18%', left: '13%', animation: 'twinkle 3s 0.2s ease-in-out infinite' }} />
 
       {/* Main content */}
-      <div className="flex-1 flex flex-col items-center justify-center px-6 py-6 text-center">
+      <div className="relative z-10 flex flex-1 flex-col items-center justify-center px-6 py-6 text-center">
 
         {/* JOIN US FOR A */}
         <motion.p
@@ -213,10 +224,12 @@ export default function OpeningScreen({ onOpen }: { onOpen: () => void }) {
         {/* CTA */}
         <motion.button
           initial={{ opacity: 0, y: 12 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ delay: 2.0, duration: 0.7 }}
+          animate={prefersReducedMotion ? { opacity: 1, y: 0, scale: 1 } : { opacity: 1, y: 0, scale: [1, 1.025, 1] }}
+          transition={prefersReducedMotion ? { delay: 2, duration: 0.7 } : { delay: 2, duration: 2.8, repeat: Infinity, ease: "easeInOut" }}
+          whileHover={prefersReducedMotion ? undefined : { scale: 1.05, y: -2 }}
+          whileTap={prefersReducedMotion ? undefined : { scale: 0.96 }}
           onClick={handleOpen}
-          className="mt-7 px-10 py-4 font-display font-semibold tracking-[0.15em] text-sm transition-all hover:scale-105 active:scale-95 rounded-sm"
+          className="invite-glow mt-7 rounded-sm px-10 py-4 font-display text-sm font-semibold tracking-[0.15em] transition-all"
           style={{ background: 'linear-gradient(135deg, #C9A84C, #E8C97A, #C9A84C)', color: '#0D1F3C', boxShadow: '0 4px 20px rgba(201,168,76,0.4), inset 0 1px 0 rgba(255,255,255,0.3)' }}
         >
           BUKA UNDANGAN
@@ -228,7 +241,7 @@ export default function OpeningScreen({ onOpen }: { onOpen: () => void }) {
         initial={{ y: 40, opacity: 0 }}
         animate={{ y: 0, opacity: 1 }}
         transition={{ duration: 0.8 }}
-        className="w-full pb-2"
+        className="relative z-10 w-full pb-2"
         style={{ transform: 'scaleY(-1)' }}
       >
         <PineBranch flip={true} />

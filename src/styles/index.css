@@ -26,6 +26,12 @@ body {
     top: 20%;
     opacity: 0.25;
   }
+
+  .invite-glow,
+  .christmas-tree-aura,
+  .tree-ornament {
+    animation: none;
+  }
 }
 
 ::selection {
@@ -68,6 +74,28 @@ body {
   pointer-events: none;
 }
 
+.opening-aura {
+  position: absolute;
+  z-index: 0;
+  inset: 0;
+  width: min(88vw, 520px);
+  aspect-ratio: 1;
+  margin: auto;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(232, 201, 122, 0.26), rgba(201, 168, 76, 0.08) 42%, transparent 70%);
+  filter: blur(18px);
+  pointer-events: none;
+}
+
+.invite-glow {
+  animation: inviteGlow 3s ease-in-out infinite;
+}
+
+@keyframes inviteGlow {
+  0%, 100% { box-shadow: 0 4px 20px rgba(201, 168, 76, 0.34), inset 0 1px 0 rgba(255,255,255,0.3); }
+  50% { box-shadow: 0 8px 32px rgba(201, 168, 76, 0.58), inset 0 1px 0 rgba(255,255,255,0.45); }
+}
+
 .logo-medallion {
   border: 1px solid rgba(201, 168, 76, 0.45);
   background: rgba(255, 255, 255, 0.65);
@@ -104,13 +132,21 @@ body {
   background: rgba(255, 255, 255, 0.9);
   box-shadow: 0 0 7px rgba(255, 255, 255, 0.7);
   animation: snowfall linear infinite;
+  will-change: transform, opacity;
+}
+
+.snowfall-sparkle {
+  border-radius: 0;
+  background: #fff5cd;
+  box-shadow: 0 0 10px rgba(255, 245, 205, 0.9);
+  clip-path: polygon(50% 0, 62% 38%, 100% 50%, 62% 62%, 50% 100%, 38% 62%, 0 50%, 38% 38%);
 }
 
 @keyframes snowfall {
-  0% { transform: translate3d(0, -8px, 0); opacity: 0; }
-  12% { opacity: 0.65; }
-  85% { opacity: 0.45; }
-  100% { transform: translate3d(24px, 105vh, 0); opacity: 0; }
+  0% { transform: translate3d(0, -8px, 0) rotate(0deg); opacity: 0; }
+  12% { opacity: 0.7; }
+  88% { opacity: 0.5; }
+  100% { transform: translate3d(var(--snow-drift), 105vh, 0) rotate(360deg); opacity: 0; }
 }
 
 @keyframes gentleFloat {
@@ -120,6 +156,38 @@ body {
 
 .animate-float {
   animation: gentleFloat 5s ease-in-out infinite;
+}
+
+.christmas-tree-aura {
+  position: absolute;
+  top: 44%;
+  left: 50%;
+  width: 80%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(201, 168, 76, 0.18), rgba(30, 61, 42, 0.06) 42%, transparent 72%);
+  filter: blur(18px);
+  animation: treeGlow 4.5s ease-in-out infinite;
+  transform: translate(-50%, -50%);
+}
+
+.tree-ornament {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: ornamentTwinkle 2.5s ease-in-out infinite;
+}
+
+.tree-ornament-1 { animation-delay: 0.7s; animation-duration: 3.1s; }
+.tree-ornament-2 { animation-delay: 1.3s; animation-duration: 2.8s; }
+
+@keyframes ornamentTwinkle {
+  0%, 100% { opacity: 0.82; transform: scale(1); }
+  50% { opacity: 1; transform: scale(1.28); }
+}
+
+@keyframes treeGlow {
+  0%, 100% { opacity: 0.45; transform: translate(-50%, -50%) scale(0.9); }
+  50% { opacity: 0.9; transform: translate(-50%, -50%) scale(1.08); }
 }
 
 /* Gold gradient shimmer */

@@ -18,7 +18,7 @@ function ChristmasTree() {
         {cx:48,cy:120,r:4,fill:"#E8C97A"},{cx:75,cy:125,r:5,fill:"#8B1A1A"},{cx:35,cy:135,r:5,fill:"#C9A84C"},
         {cx:88,cy:138,r:4,fill:"#8B1A1A"},{cx:60,cy:140,r:5,fill:"#E8C97A"},
       ].map((o,i) => (
-        <circle key={i} cx={o.cx} cy={o.cy} r={o.r} fill={o.fill}/>
+        <circle key={i} className={`tree-ornament tree-ornament-${i % 3}`} cx={o.cx} cy={o.cy} r={o.r} fill={o.fill}/>
       ))}
       {/* Ribbon/garland hint */}
       <path d="M25 90 Q42 83 60 90 Q78 97 95 90" stroke="#8B1A1A" strokeWidth="1.5" fill="none" opacity="0.7"/>
@@ -157,6 +157,7 @@ export default function Hero() {
             className="flex justify-center"
           >
             <div className="animate-float relative h-72 w-48 md:h-96 md:w-64">
+              <div aria-hidden="true" className="christmas-tree-aura" />
               <ChristmasTree />
               {/* Ground/snow */}
               <div className="absolute bottom-0 left-1/2 -translate-x-1/2 w-24 h-3 rounded-full bg-white/60"/>
