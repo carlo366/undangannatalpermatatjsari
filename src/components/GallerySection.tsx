@@ -1,34 +1,17 @@
-import { useRef, useState } from "react";
+import { useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import { X, ChevronLeft, ChevronRight, Camera } from "lucide-react";
 import { GALLERY_ITEMS } from "../data/gallery";
-import { useMusic } from "../lib/MusicContext";
 import { Reveal } from "./Reveal";
 
 const GALLERY_IMAGES = GALLERY_ITEMS.filter(item => item.type === "image");
 
 export default function GallerySection() {
-  const { isPlaying, pause, start } = useMusic();
   const [activeIndex, setActiveIndex] = useState<number | null>(null);
-  const resumeMusicAfterVideoRef = useRef(false);
   const close = () => setActiveIndex(null);
   const next = () => setActiveIndex(i => i === null || GALLERY_IMAGES.length === 0 ? null : (i + 1) % GALLERY_IMAGES.length);
   const prev = () => setActiveIndex(i => i === null || GALLERY_IMAGES.length === 0 ? null : (i - 1 + GALLERY_IMAGES.length) % GALLERY_IMAGES.length);
   const activePhoto = activeIndex === null ? null : GALLERY_IMAGES[activeIndex];
-
-  function handleVideoPlay() {
-    if (isPlaying) {
-      resumeMusicAfterVideoRef.current = true;
-      pause();
-    }
-  }
-
-  function handleVideoStop() {
-    if (resumeMusicAfterVideoRef.current) {
-      resumeMusicAfterVideoRef.current = false;
-      void start();
-    }
-  }
 
   return (
     <section className="gallery-section gallery-spectrum relative overflow-hidden px-5 py-20 md:py-28">
@@ -77,12 +60,11 @@ export default function GallerySection() {
                       <video
                         src={item.src}
                         aria-label={item.alt}
-                        controls
+                        autoPlay
+                        muted
+                        loop
                         playsInline
                         preload="metadata"
-                        onPlay={handleVideoPlay}
-                        onPause={handleVideoStop}
-                        onEnded={handleVideoStop}
                         className="absolute inset-0 h-full w-full object-cover"
                       />
                     </motion.article>
