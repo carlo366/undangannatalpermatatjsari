@@ -31,7 +31,7 @@ export const MOCK_INVITATIONS: Invitation[] = [
   { id: "4", token: "d9f21p6q", guestName: "Pendeta Eliya", isActive: true, createdAt: "2026-11-01" },
   { id: "5", token: "f2n8238f", guestName: "Sri Kasih", isActive: true, createdAt: "2026-11-01" },
   { id: "6", token: "carlo", guestName: "Carloka", isActive: true, createdAt: "2026-11-01" },
-  { id: "7", token: "nonaktif3", guestName: "Contoh Nonaktif 3", isActive: false, createdAt: "2026-11-01" },
+  { id: "7", token: "yesika", guestName: "Yesika Ginting", isActive: true, createdAt: "2026-11-01" },
 ];
 
 // RSVP disimpan di memori + localStorage HANYA untuk fase desain ini,
