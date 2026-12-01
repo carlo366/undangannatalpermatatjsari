@@ -1,23 +1,31 @@
 import { EVENT } from "../data/event";
 import { useCountdown } from "../lib/useCountdown";
 import { Reveal } from "./Reveal";
+import { motion, useReducedMotion } from "framer-motion";
 
 function Unit({ value, label }: { value: number; label: string }) {
+  const reduceMotion = useReducedMotion();
+
   return (
     <div className="flex flex-col items-center">
-      <div className="relative" style={{
+      <div className="countdown-tile relative rounded-lg" style={{
         background:'linear-gradient(180deg, #EDE0C0 0%, #F5EDD6 100%)',
-        border:'1px solid #C9A84C',
-        borderRadius:'4px',
+        border:'1px solid #A8882E',
         minWidth:'64px',
         padding:'10px 8px 6px',
-        boxShadow:'0 4px 16px rgba(0,0,0,0.12), inset 0 1px 0 rgba(255,255,255,0.5)'
+        boxShadow:'0 8px 20px rgba(13,31,60,0.12), inset 0 1px 0 rgba(255,255,255,0.7)'
       }}>
-        <span className="font-display font-bold tabular-nums text-navy text-4xl md:text-5xl">
+        <motion.span
+          key={value}
+          initial={reduceMotion ? false : { opacity: 0, y: -7 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.28, ease: "easeOut" }}
+          className="relative z-10 inline-block font-display font-bold tabular-nums text-navy text-4xl md:text-5xl"
+        >
           {String(value).padStart(2, "0")}
-        </span>
+        </motion.span>
       </div>
-      <span className="mt-2 font-sans text-xs tracking-widest uppercase text-gold/80">{label}</span>
+      <span className="mt-2 font-sans text-xs font-semibold tracking-widest uppercase text-navy/75">{label}</span>
     </div>
   );
 }
@@ -32,7 +40,7 @@ export default function CountdownSection() {
           <span className="text-gold">🎄</span>
         </div>
         <p className="font-script text-crimson text-2xl mb-2">Menghitung hari menuju</p>
-        <p className="font-display font-bold text-navy tracking-wider text-lg mb-8">{EVENT.dayLabel}, {EVENT.dateLabel} · {EVENT.timeLabel}</p>
+        <p className="font-display font-semibold text-navy tracking-wide text-base md:text-lg mb-8">{EVENT.dayLabel}, {EVENT.dateLabel} · {EVENT.timeLabel}</p>
 
         {isPast ? (
           <div className="bg-parchmentDeep border border-gold/30 rounded px-8 py-8">

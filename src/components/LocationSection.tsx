@@ -15,8 +15,8 @@ export default function LocationSection() {
           <div className="mx-auto flex max-w-lg items-start gap-3 rounded-xl border border-gold/35 bg-white/55 px-5 py-4 text-left shadow-sm">
             <MapPin className="mt-0.5 shrink-0 text-crimson" size={18} />
             <div>
-              <p className="mb-1 font-sans text-[10px] font-semibold uppercase tracking-[0.18em] text-navy/45">Alamat</p>
-              <p className="font-body text-sm leading-relaxed text-navy/75 md:text-base">{EVENT.address}</p>
+              <p className="mb-1 font-sans text-[10px] font-semibold uppercase tracking-[0.18em] text-navy/70">Alamat</p>
+              <p className="font-body text-sm leading-relaxed text-navy/90 md:text-base">{EVENT.address}</p>
             </div>
           </div>
         </Reveal>

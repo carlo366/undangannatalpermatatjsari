@@ -33,7 +33,7 @@ export default function RsvpSection() {
       <section className="navy-section px-5 py-16 text-center text-snowWhite">
         <div className="ornament-rule mb-6"><span className="text-gold">✉️</span></div>
         <p className="font-script text-gold text-2xl mb-3">Konfirmasi Kehadiran</p>
-        <p className="font-body text-snowWhite/70 max-w-sm mx-auto text-lg leading-relaxed">
+        <p className="font-body text-snowWhite/90 max-w-sm mx-auto text-base md:text-lg leading-relaxed">
           Formulir konfirmasi kehadiran tersedia melalui tautan undangan personal Anda.
           Silakan buka tautan yang telah dibagikan kepada Anda.
         </p>
@@ -60,7 +60,7 @@ export default function RsvpSection() {
             {guestName}, akankah Anda hadir?
           </h2>
           {loadedPrevious && state === 'idle' && (
-            <p className="font-body text-snowWhite/50 text-sm mt-2">Anda sudah pernah mengisi. Silakan perbarui.</p>
+            <p className="font-body text-snowWhite/80 text-sm mt-2">Anda sudah pernah mengisi. Silakan perbarui.</p>
           )}
         </Reveal>
 
@@ -71,11 +71,11 @@ export default function RsvpSection() {
                 <Check size={24} className="text-gold"/>
               </div>
               <p className="font-script text-gold text-2xl mb-2">Terima Kasih!</p>
-              <p className="font-body text-snowWhite/75 text-lg">
+              <p className="font-body text-snowWhite/95 text-base md:text-lg">
                 Konfirmasi kehadiran <strong className="text-snowWhite">{guestName}</strong> telah kami terima.
                 {attendance === 'hadir' ? ' Kami sangat menantikan kehadiran Anda!' : ''}
               </p>
-              <button onClick={() => setState('idle')} className="mt-5 font-sans text-sm text-gold/70 underline underline-offset-4 hover:text-gold">
+              <button onClick={() => setState('idle')} className="mt-5 font-sans text-sm text-goldLight underline underline-offset-4 hover:text-snowWhite">
                 Ubah konfirmasi
               </button>
             </div>
@@ -84,7 +84,7 @@ export default function RsvpSection() {
           <Reveal delay={0.1}>
             <form onSubmit={handleSubmit} className="space-y-5">
               <div>
-                <p className="font-sans text-xs text-gold/70 uppercase tracking-widest mb-3">Status Kehadiran</p>
+                <p className="font-sans text-xs font-semibold text-goldLight uppercase tracking-widest mb-3">Status Kehadiran</p>
                 <div className="grid grid-cols-2 gap-3">
                   {([{v:'hadir',l:'✅ Hadir'},{v:'tidak_hadir',l:'❌ Tidak Hadir'}] as const).map(opt => (
                     <button
@@ -94,7 +94,7 @@ export default function RsvpSection() {
                       className={`py-3.5 px-4 font-display font-semibold text-sm tracking-wide rounded-sm border-2 transition-all ${
                         attendance === opt.v
                           ? 'border-gold bg-gold/20 text-gold'
-                          : 'border-snowWhite/20 text-snowWhite/60 hover:border-snowWhite/40'
+                          : 'border-snowWhite/35 text-snowWhite/85 hover:border-snowWhite/70'
                       }`}
                     >
                       {opt.l}
@@ -104,7 +104,7 @@ export default function RsvpSection() {
               </div>
 
               <div>
-                <label htmlFor="count" className="font-sans text-xs text-gold/70 uppercase tracking-widest block mb-2">Jumlah Orang</label>
+                <label htmlFor="count" className="font-sans text-xs font-semibold text-goldLight uppercase tracking-widest block mb-2">Jumlah Orang</label>
                 <input
                   id="count"
                   type="number"
@@ -118,14 +118,14 @@ export default function RsvpSection() {
               </div>
 
               <div>
-                <label htmlFor="msg" className="font-sans text-xs text-gold/70 uppercase tracking-widest block mb-2">Pesan atau Ucapan Natal (opsional)</label>
+                <label htmlFor="msg" className="font-sans text-xs font-semibold text-goldLight uppercase tracking-widest block mb-2">Pesan atau Ucapan Natal (opsional)</label>
                 <textarea
                   id="msg"
                   rows={3}
                   value={message}
                   onChange={e => setMessage(e.target.value)}
                   placeholder="Tuliskan doa atau ucapan Anda..."
-                  className="w-full resize-none rounded-sm border border-snowWhite/20 bg-transparent px-4 py-3 text-snowWhite font-body text-lg outline-none placeholder:text-snowWhite/30 focus:border-gold"
+                  className="w-full resize-none rounded-sm border border-snowWhite/35 bg-transparent px-4 py-3 text-snowWhite font-body text-base md:text-lg outline-none placeholder:text-snowWhite/65 focus:border-goldLight"
                 />
               </div>
 

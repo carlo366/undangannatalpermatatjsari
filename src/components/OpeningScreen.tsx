@@ -120,8 +120,8 @@ export default function OpeningScreen({ onOpen }: { onOpen: () => void }) {
           initial={{ opacity: 0, scale: 0.9 }}
           animate={{ opacity: 1, scale: 1 }}
           transition={{ delay: 0.6, duration: 0.8, ease: "easeOut" }}
-          className="font-script leading-none mb-1"
-          style={{ fontSize: 'clamp(3.5rem, 16vw, 7rem)', color: '#1B3A6B', textShadow: '2px 3px 8px rgba(27,58,107,0.25)' }}
+          className="opening-title font-script mb-1 leading-none"
+          style={{ fontSize: 'clamp(3.5rem, 16vw, 7rem)' }}
         >
           Christmas
         </motion.h1>
@@ -180,7 +180,7 @@ export default function OpeningScreen({ onOpen }: { onOpen: () => void }) {
           transition={{ delay: 1.25, duration: 0.7 }}
           className="ribbon-banner mt-5 mb-5 px-8 py-3 max-w-xs md:max-w-sm"
         >
-          <p className="font-script text-snowWhite text-xl md:text-2xl">{EVENT.theme}</p>
+          <p className="font-display text-snowWhite text-xs font-semibold tracking-[0.12em] sm:text-sm md:text-base">{EVENT.theme}</p>
         </motion.div>
 
         {/* Date */}
@@ -205,9 +205,9 @@ export default function OpeningScreen({ onOpen }: { onOpen: () => void }) {
           initial={{ opacity: 0, y: 8 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ delay: 1.6, duration: 0.6 }}
-          className="mt-4 px-6 py-3 border border-gold/40 rounded-lg bg-gold/5 max-w-xs"
+          className="guest-highlight mt-4 max-w-xs rounded-xl border border-gold/50 px-6 py-3"
         >
-          <p className="text-xs text-navy/50 font-sans tracking-widest uppercase mb-1">Kepada Yth.</p>
+          <p className="mb-1 font-sans text-xs font-semibold uppercase tracking-widest text-navy/75">Kepada Yth.</p>
           <p className="font-display font-semibold text-navy text-lg">{guestName}</p>
         </motion.div>
 
@@ -224,8 +224,8 @@ export default function OpeningScreen({ onOpen }: { onOpen: () => void }) {
         {/* CTA */}
         <motion.button
           initial={{ opacity: 0, y: 12 }}
-          animate={prefersReducedMotion ? { opacity: 1, y: 0, scale: 1 } : { opacity: 1, y: 0, scale: [1, 1.025, 1] }}
-          transition={prefersReducedMotion ? { delay: 2, duration: 0.7 } : { delay: 2, duration: 2.8, repeat: Infinity, ease: "easeInOut" }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ delay: 2, duration: 0.7 }}
           whileHover={prefersReducedMotion ? undefined : { scale: 1.05, y: -2 }}
           whileTap={prefersReducedMotion ? undefined : { scale: 0.96 }}
           onClick={handleOpen}

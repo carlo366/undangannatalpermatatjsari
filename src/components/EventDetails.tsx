@@ -2,20 +2,18 @@ import { EVENT } from "../data/event";
 import { Reveal } from "./Reveal";
 import { motion } from "framer-motion";
 
-function StampCard({ name, role }: { name: string; role: string }) {
-  const initials = name.split(" ").map(part => part[0]).slice(0, 2).join("");
-
+function StampCard({ name, role, photo }: { name: string; role: string; photo: string }) {
   return (
-    <motion.div
+    <motion.article
       whileHover={{ y: -5 }}
-      className="flex w-40 flex-col items-center rounded-2xl border border-gold/30 bg-white/45 px-4 py-5 shadow-sm transition-shadow hover:shadow-lg hover:shadow-navy/10"
+      className="w-44 rounded-2xl border border-gold/40 bg-white/60 p-2.5 text-left shadow-md shadow-navy/5 transition-shadow hover:shadow-xl hover:shadow-navy/10"
     >
-      <div className="mb-3 flex h-16 w-16 items-center justify-center rounded-full border border-gold/50 bg-gradient-to-br from-white to-gold/15 font-display text-xl font-semibold text-crimson">
-        {initials}
+      <div className="relative mb-3 aspect-[4/5] overflow-hidden rounded-xl border border-gold/25 bg-parchmentDeep">
+        <img src={photo} alt={name} loading="lazy" className="h-full w-full object-cover object-[50%_25%] transition-transform duration-500 hover:scale-105" />
       </div>
-      <p className="mb-1 font-sans text-[10px] uppercase tracking-[0.18em] text-crimson">{role}</p>
-      <p className="text-center font-body text-sm leading-snug text-navy">{name}</p>
-    </motion.div>
+      <p className="mb-1 font-sans text-[10px] font-semibold uppercase tracking-[0.18em] text-crimson">{role}</p>
+      <p className="min-h-10 font-display text-sm font-semibold leading-snug text-navy">{name}</p>
+    </motion.article>
   );
 }
 
@@ -46,7 +44,7 @@ export default function EventDetails() {
               { label: 'Ayat Tema', value: EVENT.verseRef },
             ].map(item => (
               <div key={item.label} className="flex gap-4 px-6 py-4">
-                <span className="font-sans text-xs text-navy/40 uppercase tracking-widest min-w-[80px] mt-0.5">{item.label}</span>
+                <span className="font-sans text-xs font-semibold text-navy/70 uppercase tracking-widest min-w-[80px] mt-0.5">{item.label}</span>
                 <span className="font-body text-navy text-base leading-snug">{item.value}</span>
               </div>
             ))}
@@ -81,7 +79,7 @@ export default function EventDetails() {
               </span>
               <p className="font-display text-lg font-semibold leading-snug text-navy sm:text-xl">{EVENT.preacher.name}</p>
               <span className="mt-4 h-px w-12 bg-gold/70" aria-hidden="true" />
-              <p className="mt-3 font-body text-xs leading-relaxed text-navy/60">Melayani dalam perayaan Natal PERMATA Gideon 2026</p>
+              <p className="mt-3 font-body text-xs leading-relaxed text-navy/80">Melayani dalam perayaan Natal PERMATA Gideon 2026</p>
             </div>
           </motion.div>
 
@@ -89,7 +87,7 @@ export default function EventDetails() {
           <p className="mb-5 font-display text-xs font-semibold uppercase tracking-[0.2em] text-navy/70">Bintang Tamu</p>
           <div className="flex flex-wrap justify-center gap-4">
             {EVENT.specialGuests.map(g => (
-              <StampCard key={g.name} name={g.name} role={g.role} />
+              <StampCard key={g.name} name={g.name} role={g.role} photo={g.photo} />
             ))}
           </div>
         </Reveal>

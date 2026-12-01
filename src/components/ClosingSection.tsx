@@ -35,7 +35,7 @@ export default function ClosingSection() {
         </div>
 
         <p className="font-display font-bold text-navy text-xl tracking-wider mb-2">{EVENT.closing.farewell}</p>
-        <p className="font-body text-navy/60">{EVENT.name}</p>
+        <p className="font-body text-navy/80">{EVENT.name}</p>
 
         <div className="mt-7 flex items-center justify-center gap-4" aria-label="Logo PERMATA GBKP dan Gereja Batak Karo Protestan">
           <img src="/assets/permata-gbkp.png" alt="Logo PERMATA GBKP" className="h-14 w-12 object-contain" loading="lazy" />

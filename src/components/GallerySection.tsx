@@ -32,7 +32,7 @@ export default function GallerySection() {
           </div>
           <p className="mb-1 font-script text-crimson text-2xl">Galeri</p>
           <h2 className="font-display text-xl font-bold tracking-wide text-navy md:text-3xl">Momen Bersama</h2>
-          <p className="mx-auto mt-3 max-w-md font-body text-sm leading-relaxed text-navy/60">
+          <p className="mx-auto mt-3 max-w-md font-body text-sm leading-relaxed text-navy/80">
             Kenangan indah perayaan Natal PERMATA Gideon.
           </p>
         </Reveal>
@@ -73,7 +73,7 @@ export default function GallerySection() {
                 <Camera size={28} strokeWidth={1.5} />
               </motion.div>
               <p className="font-display text-lg font-semibold text-navy">Galeri sedang disiapkan</p>
-              <p className="mt-2 max-w-sm font-body text-sm leading-relaxed text-navy/60">
+              <p className="mt-2 max-w-sm font-body text-sm leading-relaxed text-navy/80">
                 Simpan foto di <code className="rounded bg-gold/15 px-1.5 py-0.5 text-xs">public/gallery</code>, lalu daftarkan nama filenya di <code className="rounded bg-gold/15 px-1.5 py-0.5 text-xs">src/data/gallery.ts</code>.
               </p>
             </div>

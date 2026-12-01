@@ -98,14 +98,14 @@ export default function Hero() {
               transition={{ delay: 0.5, duration: 0.7 }}
               className="ribbon-banner inline-block px-6 py-2.5 mb-6"
             >
-              <p className="font-script text-snowWhite text-xl">{EVENT.theme}</p>
+              <p className="font-display text-snowWhite text-xs font-semibold tracking-[0.12em] sm:text-sm">{EVENT.theme}</p>
             </motion.div>
 
             <motion.p
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               transition={{ delay: 0.65, duration: 0.7 }}
-              className="font-body text-navy/75 text-base leading-relaxed max-w-sm mb-6"
+              className="font-body text-navy/90 text-base leading-relaxed max-w-sm mb-6"
             >
               {EVENT.subtheme}
             </motion.p>
@@ -118,7 +118,7 @@ export default function Hero() {
               className="mb-6"
             >
               <p className="font-display font-bold text-navy text-lg tracking-wide">{EVENT.organizer}</p>
-              <p className="font-body italic text-navy/60">{EVENT.church}</p>
+              <p className="font-body text-navy/75">{EVENT.church}</p>
             </motion.div>
 
             {/* Date display like invitation */}
@@ -141,9 +141,9 @@ export default function Hero() {
                 </div>
                 <div className="h-14 w-px bg-gold/40"/>
                 <div>
-                  <p className="font-body text-navy/70 text-sm">{EVENT.timeLabel}</p>
-                  <p className="font-body text-navy/70 text-sm">{EVENT.locationName}</p>
-                  <p className="font-body text-navy/50 text-xs mt-1">Kota Medan, Sumatera Utara</p>
+                  <p className="font-body text-navy/90 text-sm">{EVENT.timeLabel}</p>
+                  <p className="font-body text-navy/90 text-sm">{EVENT.locationName}</p>
+                  <p className="font-body text-navy/70 text-xs mt-1">Kota Medan, Sumatera Utara</p>
                 </div>
               </div>
             </motion.div>

@@ -8,10 +8,25 @@ html {
 
 body {
   background-color: #F5EDD6;
-  color: #0D1F3C;
-  font-family: 'Crimson Text', Georgia, serif;
+  color: #13233D;
+  font-family: 'Inter', Arial, sans-serif;
   overflow-x: hidden;
   -webkit-font-smoothing: antialiased;
+  line-height: 1.65;
+}
+
+.font-body {
+  font-family: 'Inter', Arial, sans-serif;
+  letter-spacing: 0.005em;
+}
+
+.font-display {
+  font-family: 'Playfair Display', Georgia, serif;
+  font-optical-sizing: auto;
+}
+
+.font-script {
+  text-shadow: 0 1px 0 rgba(255, 255, 255, 0.2);
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -28,6 +43,9 @@ body {
   }
 
   .invite-glow,
+  .opening-title,
+  .countdown-tile::after,
+  .countdown-tile::after,
   .christmas-tree-aura,
   .tree-ornament {
     animation: none;
@@ -94,6 +112,51 @@ body {
 @keyframes inviteGlow {
   0%, 100% { box-shadow: 0 4px 20px rgba(201, 168, 76, 0.34), inset 0 1px 0 rgba(255,255,255,0.3); }
   50% { box-shadow: 0 8px 32px rgba(201, 168, 76, 0.58), inset 0 1px 0 rgba(255,255,255,0.45); }
+}
+
+.opening-title {
+  background: linear-gradient(105deg, #102447 8%, #244b83 35%, #9a7228 50%, #244b83 65%, #102447 92%);
+  background-size: 220% 100%;
+  background-clip: text;
+  -webkit-background-clip: text;
+  color: transparent;
+  -webkit-text-fill-color: transparent;
+  filter: drop-shadow(0 3px 4px rgba(13, 31, 60, 0.14));
+  animation: titleShine 9s ease-in-out infinite;
+}
+
+@keyframes titleShine {
+  0%, 100% { background-position: 100% 50%; }
+  50% { background-position: 0 50%; }
+}
+
+.guest-highlight {
+  background: linear-gradient(135deg, rgba(255,255,255,0.82), rgba(232,201,122,0.18));
+  box-shadow: 0 12px 30px rgba(13, 31, 60, 0.08), inset 0 1px 0 rgba(255,255,255,0.8);
+}
+
+.countdown-tile {
+  position: relative;
+  overflow: hidden;
+  transition: transform 250ms ease, box-shadow 250ms ease;
+}
+
+.countdown-tile::after {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: -60%;
+  width: 35%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.5), transparent);
+  content: '';
+  transform: skewX(-20deg);
+  animation: tileShine 6s ease-in-out infinite;
+  pointer-events: none;
+}
+
+@keyframes tileShine {
+  0%, 62%, 100% { left: -60%; }
+  82% { left: 130%; }
 }
 
 .logo-medallion {
@@ -171,6 +234,34 @@ body {
   transform: translate(-50%, -50%);
 }
 
+.candle-flame-glow {
+  filter: drop-shadow(0 0 9px rgba(232, 201, 122, 0.7));
+}
+
+.countdown-tile {
+  position: relative;
+  overflow: hidden;
+  transition: transform 250ms ease, box-shadow 250ms ease;
+}
+
+.countdown-tile::after {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: -60%;
+  width: 35%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.5), transparent);
+  content: '';
+  transform: skewX(-20deg);
+  animation: tileShine 6s ease-in-out infinite;
+  pointer-events: none;
+}
+
+@keyframes tileShine {
+  0%, 62%, 100% { left: -60%; }
+  82% { left: 130%; }
+}
+
 .tree-ornament {
   transform-box: fill-box;
   transform-origin: center;
@@ -179,6 +270,10 @@ body {
 
 .tree-ornament-1 { animation-delay: 0.7s; animation-duration: 3.1s; }
 .tree-ornament-2 { animation-delay: 1.3s; animation-duration: 2.8s; }
+
+.candle-flame-glow {
+  filter: drop-shadow(0 0 9px rgba(232, 201, 122, 0.7));
+}
 
 @keyframes ornamentTwinkle {
   0%, 100% { opacity: 0.82; transform: scale(1); }
