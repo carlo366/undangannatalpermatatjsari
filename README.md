@@ -5,16 +5,31 @@ Website undangan digital untuk acara **Natal PERMATA Gideon 2026** dengan tema
 
 ## Status pengerjaan
 
-Ini adalah **Tahap 1 — Desain & Website Public**, sesuai urutan pengerjaan yang
-diminta: website undangan publik dikerjakan dan dirampungkan dahulu dengan data
-contoh (mock), sebelum backend Supabase (Tahap 2) dan dashboard admin (Tahap 3)
-dipasang.
+- Undangan publik: **selesai** dengan nama/token tamu contoh di
+  `src/data/mockInvitations.ts`.
+- Buku ucapan Natal: terhubung langsung ke Google Spreadsheet melalui Google
+  Apps Script Web App. Ucapan dibaca saat undangan dibuka, diperbarui setiap
+  menit saat halaman aktif, dan dimuat ulang setelah form berhasil dikirim.
+- Pengelolaan nama/token undangan masih berupa data contoh; dashboard admin
+  untuk mengelola tamu belum dibuat.
 
-- Website public: **selesai**, dapat dijalankan penuh dengan data contoh.
-- Lihat `src/lib/invitationService.ts` dan `src/data/mockInvitations.ts` —
-  keduanya dirancang agar tinggal diarahkan ke Supabase tanpa mengubah
-  komponen React mana pun.
-- Dashboard admin: belum dibuat pada iterasi ini (menyusul Tahap 3).
+## Google Spreadsheet — buku ucapan Natal
+
+- `src/lib/googleSheetsConfig.ts` menyimpan satu URL Web App untuk API.
+- `src/lib/wishesService.ts` menangani GET, POST, validasi data, dan pengurutan
+  ucapan berdasarkan waktu terbaru.
+- Form mengirim `nama`, `runggun`, dan `ucapan` sebagai
+  `application/x-www-form-urlencoded`. Waktu dibuat oleh Apps Script.
+- Form hanya menampilkan status berhasil jika Apps Script membalas `OK` dan
+  ucapan yang baru dikirim terverifikasi kembali dari GET.
+- Ucapan ditampilkan di daftar yang dapat di-scroll. Tombol muat ulang, fokus
+  kembali ke halaman, dan polling satu menit memperbarui daftar tanpa perubahan
+  kode.
+- URL Web App bukan credential rahasia. Namun, karena endpoint POST publik,
+  siapa pun yang mengetahui URL dapat mencoba mengirim data. Pembatasan spam
+  yang kuat perlu diterapkan di Apps Script atau melalui backend terproteksi.
+- API saat ini hanya mendukung baca (GET) dan tambah (POST). Fitur edit, hapus,
+  pencarian, dan filter belum tersedia di server dan belum diklaim berfungsi.
 
 ## Menjalankan secara lokal
 
@@ -55,8 +70,8 @@ Token acak apa pun yang tidak terdaftar akan menampilkan halaman
 Anda juga dapat membuat tautan nama langsung, tanpa token, dengan format
 `http://localhost:5173/nama-penerima`. Contoh:
 `http://localhost:5173/permata-mkl` akan menampilkan sapaan **PERMATA MKL**.
-Gunakan tanda hubung untuk memisahkan kata. Untuk RSVP, gunakan tautan personal
-ber-token seperti `/i/a8f92k3d`.
+Gunakan tanda hubung untuk memisahkan kata. Tautan ber-token seperti
+`/i/a8f92k3d` tetap menampilkan nama penerima pada undangan.
 
 ## Build untuk produksi
 
@@ -68,14 +83,12 @@ Hasil build ada di folder `dist/`, siap di-deploy ke Vercel.
 `vercel.json` mengatur agar tautan undangan seperti `/i/token` dan `/:nama-tamu`
 tetap membuka aplikasi React saat diakses langsung.
 
-## Struktur yang disiapkan untuk Tahap 2 (Supabase)
+## Struktur data
 
-- `src/lib/invitationService.ts` — satu-satunya tempat pemanggilan data
-  undangan & RSVP. Gantikan isi fungsinya dengan pemanggilan Supabase
-  (disarankan melalui Edge Function/RPC agar token dicari dengan aman tanpa
-  mengekspos seluruh tabel `invitations` ke publik).
-- `src/data/event.ts` — nilai acara statis; pada Tahap 2 pindahkan ke tabel
-  `event_settings` agar dapat diubah dari dashboard admin tanpa redeploy.
+- `src/lib/invitationService.ts` — pencarian nama penerima berdasarkan token
+  (saat ini masih memakai daftar contoh).
+- `src/lib/wishesService.ts` — akses baca/tambah ucapan ke Apps Script.
+- `src/data/event.ts` — nilai acara statis.
 - `src/lib/MusicContext.tsx` — mengatur pemutaran musik lokal setelah penerima
   menekan tombol **Buka Undangan**.
 

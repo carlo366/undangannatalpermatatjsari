@@ -6,7 +6,7 @@ import { useMusic } from "../lib/MusicContext";
 // SVG decorative elements mirroring the physical invitation
 function PineBranch({ flip = false }: { flip?: boolean }) {
   return (
-    <svg viewBox="0 0 200 60" preserveAspectRatio="none" className={`h-16 w-full md:h-20 ${flip ? 'scale-x-[-1]' : ''}`} fill="none">
+    <svg viewBox="0 0 200 60" preserveAspectRatio="none" className={`h-10 w-full sm:h-16 md:h-20 ${flip ? 'scale-x-[-1]' : ''}`} fill="none">
       <path d="M0 30 Q50 10 100 20 Q150 30 200 15" stroke="#1E3D2A" strokeWidth="3" strokeLinecap="round"/>
       {[20,40,60,80,100,120,140,160,180].map((x, i) => (
         <g key={x}>
@@ -63,9 +63,20 @@ export default function OpeningScreen({ onOpen }: { onOpen: () => void }) {
   return (
     <motion.div
       className="opening-canvas fixed inset-0 z-50 flex flex-col overflow-y-auto"
-      style={{ background: 'radial-gradient(ellipse at 50% 40%, #fffaf0 0%, #F5EDD6 48%, #E8D9B6 100%)' }}
       exit={{ opacity: 0, transition: { duration: 0.8, ease: "easeInOut" } }}
     >
+      <motion.div
+        aria-hidden="true"
+        className="opening-orb opening-orb--mint"
+        animate={prefersReducedMotion ? undefined : { x: [0, 34, 0], y: [0, -22, 0], opacity: [0.32, 0.56, 0.32] }}
+        transition={{ duration: 12, repeat: Infinity, ease: "easeInOut" }}
+      />
+      <motion.div
+        aria-hidden="true"
+        className="opening-orb opening-orb--berry"
+        animate={prefersReducedMotion ? undefined : { x: [0, -28, 0], y: [0, 18, 0], opacity: [0.28, 0.5, 0.28] }}
+        transition={{ duration: 14, repeat: Infinity, ease: "easeInOut" }}
+      />
       <motion.div
         aria-hidden="true"
         className="opening-aura"
@@ -103,7 +114,7 @@ export default function OpeningScreen({ onOpen }: { onOpen: () => void }) {
       <Star size={11} style={{ position:'absolute', bottom: '18%', left: '13%', animation: 'twinkle 3s 0.2s ease-in-out infinite' }} />
 
       {/* Main content */}
-      <div className="relative z-10 flex flex-1 flex-col items-center justify-center px-6 py-6 text-center">
+      <div className="opening-card relative z-10 mx-auto flex w-[calc(100%-2rem)] max-w-[42rem] flex-1 flex-col items-center justify-center rounded-[2rem] px-4 py-4 text-center sm:my-3 sm:px-8 sm:py-7">
 
         {/* JOIN US FOR A */}
         <motion.p
@@ -131,7 +142,7 @@ export default function OpeningScreen({ onOpen }: { onOpen: () => void }) {
           initial={{ opacity: 0, y: 8 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ delay: 0.85, duration: 0.6 }}
-          className="font-display font-bold tracking-[0.3em] text-navy text-lg md:text-2xl mb-6"
+          className="mb-3 font-display text-base font-bold tracking-[0.24em] text-navy sm:mb-6 sm:text-lg sm:tracking-[0.3em] md:text-2xl"
         >
           CELEBRATION
         </motion.p>
@@ -140,14 +151,14 @@ export default function OpeningScreen({ onOpen }: { onOpen: () => void }) {
           initial={{ opacity: 0, y: 14, scale: 0.95 }}
           animate={{ opacity: 1, y: 0, scale: 1 }}
           transition={{ delay: 0.95, duration: 0.65, ease: "easeOut" }}
-          className="mb-5 flex items-center justify-center gap-4"
+          className="mb-3 flex items-center justify-center gap-4 sm:mb-5"
           aria-label="Logo PERMATA GBKP dan Gereja Batak Karo Protestan"
         >
-          <div className="logo-medallion flex h-16 w-16 items-center justify-center rounded-full p-2">
+          <div className="logo-medallion flex h-14 w-14 items-center justify-center rounded-full p-2 sm:h-16 sm:w-16">
             <img src="/assets/permata-gbkp.png" alt="Logo PERMATA GBKP" className="h-full w-full object-contain" />
           </div>
           <span className="h-10 w-px bg-gold/50" aria-hidden="true" />
-          <div className="logo-medallion flex h-16 w-16 items-center justify-center rounded-full p-2">
+          <div className="logo-medallion flex h-14 w-14 items-center justify-center rounded-full p-2 sm:h-16 sm:w-16">
             <img src="/assets/gbkp.png" alt="Logo Gereja Batak Karo Protestan" className="h-full w-full object-contain" />
           </div>
         </motion.div>
@@ -157,7 +168,7 @@ export default function OpeningScreen({ onOpen }: { onOpen: () => void }) {
           initial={{ opacity: 0, scaleX: 0 }}
           animate={{ opacity: 1, scaleX: 1 }}
           transition={{ delay: 1.05, duration: 0.6 }}
-          className="ornament-rule w-48 mb-6"
+          className="ornament-rule mb-3 w-48 sm:mb-6"
         >
           <span className="text-gold text-xl">✦</span>
         </motion.div>
@@ -178,7 +189,7 @@ export default function OpeningScreen({ onOpen }: { onOpen: () => void }) {
           initial={{ opacity: 0, y: 12 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ delay: 1.25, duration: 0.7 }}
-          className="ribbon-banner mt-5 mb-5 px-8 py-3 max-w-xs md:max-w-sm"
+          className="ribbon-banner mt-3 mb-3 max-w-xs px-8 py-2.5 sm:mt-5 sm:mb-5 sm:py-3 md:max-w-sm"
         >
           <p className="font-display text-snowWhite text-xs font-semibold tracking-[0.12em] sm:text-sm md:text-base">{EVENT.theme}</p>
         </motion.div>
@@ -205,7 +216,7 @@ export default function OpeningScreen({ onOpen }: { onOpen: () => void }) {
           initial={{ opacity: 0, y: 8 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ delay: 1.6, duration: 0.6 }}
-          className="guest-highlight mt-4 max-w-xs rounded-xl border border-gold/50 px-6 py-3"
+          className="guest-highlight mt-2 max-w-xs rounded-xl border border-gold/50 px-5 py-2.5 sm:mt-4 sm:px-6 sm:py-3"
         >
           <p className="mb-1 font-sans text-xs font-semibold uppercase tracking-widest text-navy/75">Kepada Yth.</p>
           <p className="font-display font-semibold text-navy text-lg">{guestName}</p>
@@ -216,7 +227,7 @@ export default function OpeningScreen({ onOpen }: { onOpen: () => void }) {
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           transition={{ delay: 1.75, duration: 0.6 }}
-          className="mt-3 font-script text-crimson text-xl"
+          className="mt-1 font-script text-xl text-crimson sm:mt-3"
         >
           — you are invited —
         </motion.p>
@@ -229,8 +240,7 @@ export default function OpeningScreen({ onOpen }: { onOpen: () => void }) {
           whileHover={prefersReducedMotion ? undefined : { scale: 1.05, y: -2 }}
           whileTap={prefersReducedMotion ? undefined : { scale: 0.96 }}
           onClick={handleOpen}
-          className="invite-glow mt-7 rounded-sm px-10 py-4 font-display text-sm font-semibold tracking-[0.15em] transition-all"
-          style={{ background: 'linear-gradient(135deg, #C9A84C, #E8C97A, #C9A84C)', color: '#0D1F3C', boxShadow: '0 4px 20px rgba(201,168,76,0.4), inset 0 1px 0 rgba(255,255,255,0.3)' }}
+          className="invite-glow opening-cta mt-4 rounded-xl px-8 py-3 font-display text-sm font-semibold tracking-[0.15em] transition-all sm:mt-7 sm:px-10 sm:py-4"
         >
           BUKA UNDANGAN
         </motion.button>

@@ -13,10 +13,10 @@ function ChristmasTree() {
       <polygon points="60,0 62.5,6.5 69.5,7 64.5,11.5 66,19 60,15 54,19 55.5,11.5 50.5,7 57.5,6.5" fill="#C9A84C"/>
       {/* Ornaments */}
       {[
-        {cx:40,cy:65,r:5,fill:"#8B1A1A"},{cx:75,cy:72,r:5,fill:"#C9A84C"},{cx:55,cy:80,r:4,fill:"#8B1A1A"},
-        {cx:30,cy:110,r:6,fill:"#C9A84C"},{cx:65,cy:105,r:5,fill:"#8B1A1A"},{cx:90,cy:112,r:6,fill:"#C9A84C"},
+        {cx:40,cy:65,r:5,fill:"#E795A9"},{cx:75,cy:72,r:5,fill:"#C9A84C"},{cx:55,cy:80,r:4,fill:"#49B8A2"},
+        {cx:30,cy:110,r:6,fill:"#C9A84C"},{cx:65,cy:105,r:5,fill:"#E795A9"},{cx:90,cy:112,r:6,fill:"#49B8A2"},
         {cx:48,cy:120,r:4,fill:"#E8C97A"},{cx:75,cy:125,r:5,fill:"#8B1A1A"},{cx:35,cy:135,r:5,fill:"#C9A84C"},
-        {cx:88,cy:138,r:4,fill:"#8B1A1A"},{cx:60,cy:140,r:5,fill:"#E8C97A"},
+        {cx:88,cy:138,r:4,fill:"#49B8A2"},{cx:60,cy:140,r:5,fill:"#E8C97A"},
       ].map((o,i) => (
         <circle key={i} className={`tree-ornament tree-ornament-${i % 3}`} cx={o.cx} cy={o.cy} r={o.r} fill={o.fill}/>
       ))}
@@ -33,26 +33,29 @@ function ChristmasTree() {
 
 export default function Hero() {
   return (
-    <section className="parchment-bg min-h-screen flex flex-col justify-center overflow-hidden relative px-5 pb-10 pt-10">
+    <section className="parchment-bg relative flex min-h-screen flex-col justify-center overflow-hidden px-4 pb-8 pt-8 sm:px-5 sm:py-10">
 
       {/* Decorative stars */}
-      <div className="absolute top-6 right-5 opacity-80" style={{animation:'twinkle 2s ease-in-out infinite'}}>
+      <div aria-hidden="true" className="hero-light pointer-events-none absolute -right-24 top-1/4 h-64 w-64 rounded-full bg-gold/15 blur-3xl" />
+      <motion.div aria-hidden="true" className="pointer-events-none absolute -left-20 bottom-10 h-64 w-64 rounded-full bg-teal/10 blur-3xl" animate={{ x: [0, 20, 0], y: [0, -16, 0] }} transition={{ duration: 11, repeat: Infinity, ease: "easeInOut" }} />
+      <div className="absolute right-5 top-6 opacity-80" style={{animation:'twinkle 2s ease-in-out infinite'}}>
         <svg width="32" height="32" viewBox="0 0 24 24"><path d="M12 1L14.5 9H23L16.5 14L18.5 22L12 17.5L5.5 22L7.5 14L1 9H9.5L12 1Z" fill="#C9A84C"/></svg>
       </div>
-      <div className="absolute top-20 left-4 opacity-60" style={{animation:'twinkle 2.5s 0.5s ease-in-out infinite'}}>
-        <svg width="20" height="20" viewBox="0 0 24 24"><path d="M12 1L14.5 9H23L16.5 14L18.5 22L12 17.5L5.5 22L7.5 14L1 9H9.5L12 1Z" fill="#C9A84C"/></svg>
+      <div className="absolute left-4 top-20 opacity-70" style={{animation:'twinkle 2.5s 0.5s ease-in-out infinite'}}>
+        <svg width="20" height="20" viewBox="0 0 24 24"><path d="M12 1L14.5 9H23L16.5 14L18.5 22L12 17.5L5.5 22L7.5 14L1 9H9.5L12 1Z" fill="#167C78"/></svg>
       </div>
 
       <div className="max-w-5xl mx-auto w-full">
-        <div className="grid md:grid-cols-2 gap-8 items-center">
+        <div className="relative grid items-center gap-6 overflow-hidden rounded-[2rem] border border-white/80 bg-white/55 p-4 shadow-2xl shadow-navy/10 backdrop-blur-md sm:p-7 md:grid-cols-2 md:gap-8 md:p-10">
+          <div aria-hidden="true" className="pointer-events-none absolute inset-x-0 top-0 h-1 bg-gradient-to-r from-teal via-gold to-berry" />
 
           {/* Left: Text */}
-          <div>
+          <div className="relative z-10 text-center md:text-left">
             <motion.div
               initial={{ opacity: 0, y: 12 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: 0.05, duration: 0.55 }}
-              className="mb-6 flex items-center gap-3"
+              className="mb-6 flex items-center justify-center gap-3 md:justify-start"
             >
               <img src="/assets/permata-gbkp.png" alt="Logo PERMATA GBKP" className="h-12 w-10 object-contain" />
               <span className="h-8 w-px bg-gold/50" aria-hidden="true" />
@@ -76,8 +79,8 @@ export default function Hero() {
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: 0.2, duration: 0.8 }}
-              className="font-script text-navy leading-none mb-1"
-              style={{ fontSize: 'clamp(3rem, 12vw, 5.5rem)', textShadow: '1px 2px 6px rgba(27,58,107,0.2)' }}
+              className="hero-title mb-1 font-script leading-none"
+              style={{ fontSize: 'clamp(3.2rem, 14vw, 5.5rem)', textShadow: '1px 2px 8px rgba(16,35,62,0.16)' }}
             >
               Christmas
             </motion.h1>
@@ -86,7 +89,7 @@ export default function Hero() {
               initial={{ opacity: 0, y: 10 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: 0.35, duration: 0.6 }}
-              className="font-display font-bold tracking-[0.25em] text-navy text-xl mb-6"
+              className="mb-6 font-display text-base font-bold tracking-[0.18em] text-navy sm:text-xl sm:tracking-[0.25em]"
             >
               CELEBRATION
             </motion.p>
@@ -105,7 +108,7 @@ export default function Hero() {
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               transition={{ delay: 0.65, duration: 0.7 }}
-              className="font-body text-navy/90 text-base leading-relaxed max-w-sm mb-6"
+              className="mx-auto mb-6 max-w-sm font-body text-base leading-relaxed text-navy md:mx-0"
             >
               {EVENT.subtheme}
             </motion.p>
@@ -117,8 +120,8 @@ export default function Hero() {
               transition={{ delay: 0.8, duration: 0.6 }}
               className="mb-6"
             >
-              <p className="font-display font-bold text-navy text-lg tracking-wide">{EVENT.organizer}</p>
-              <p className="font-body text-navy/75">{EVENT.church}</p>
+              <p className="font-display text-lg font-bold tracking-wide text-navy">{EVENT.organizer}</p>
+              <p className="font-body text-navy/85">{EVENT.church}</p>
             </motion.div>
 
             {/* Date display like invitation */}
@@ -126,14 +129,14 @@ export default function Hero() {
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               transition={{ delay: 0.95, duration: 0.7 }}
-              className="border-t border-gold/40 pt-5"
+              className="rounded-2xl border border-white/90 bg-gradient-to-r from-white/90 via-rose/45 to-mint/60 px-4 py-4 shadow-lg shadow-navy/10 sm:px-5"
             >
-              <div className="flex items-center gap-4">
+              <div className="flex flex-col items-center gap-4 sm:flex-row sm:items-center sm:justify-center md:justify-start">
                 <div className="text-center">
                   <span className="font-script text-navy text-2xl block">Saturday</span>
                   <div className="flex items-baseline gap-2">
                     <span className="font-display text-5xl font-bold text-navy leading-none">19</span>
-                    <div>
+                    <div className="text-center sm:text-left">
                       <span className="font-script text-navy text-xl block leading-none">Dec</span>
                       <span className="font-display font-bold text-crimson text-xl">2026</span>
                     </div>
@@ -154,9 +157,9 @@ export default function Hero() {
             initial={{ opacity: 0, scale: 0.9 }}
             animate={{ opacity: 1, scale: 1 }}
             transition={{ delay: 0.3, duration: 1.0 }}
-            className="flex justify-center"
+            className="relative z-10 flex justify-center"
           >
-            <div className="animate-float relative h-72 w-48 md:h-96 md:w-64">
+            <div className="animate-float relative h-60 w-40 sm:h-72 sm:w-48 md:h-96 md:w-64">
               <div aria-hidden="true" className="christmas-tree-aura" />
               <ChristmasTree />
               {/* Ground/snow */}

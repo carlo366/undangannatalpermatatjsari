@@ -4,21 +4,25 @@ export default {
   theme: {
     extend: {
       colors: {
-        // Palet langsung dari undangan fisik
-        parchment: "#F5EDD6",    // krem perkamen utama
-        parchmentDeep: "#EDE0C0", // krem lebih dalam untuk section alt
-        parchmentDark: "#E0D0A8", // border/divider
-        navy: "#1B3A6B",         // navy biru tua — undangan
-        navyDark: "#0F2347",     // navy lebih gelap
-        gold: "#C9A84C",         // emas dari ornamen
-        goldLight: "#E8C97A",    // emas terang
-        goldDim: "#A8882E",      // emas redup
-        crimson: "#8B1A1A",      // merah garnet — pita, ornamen
+        parchment: "#FBF6EB",
+        parchmentDeep: "#F0E5D0",
+        parchmentDark: "#DCCBA8",
+        navy: "#183153",
+        navyDark: "#10233E",
+        gold: "#B88D3F",
+        goldLight: "#E7CC88",
+        goldDim: "#9E762F",
+        crimson: "#8C2F39",
         crimsonLight: "#B52828",
-        pine: "#1E3D2A",         // hijau pinus pohon natal
-        pineLight: "#2D5A3D",
-        snowWhite: "#FEFDF8",    // putih salju
-        inkNavy: "#0D1F3C",      // teks utama navy gelap
+        pine: "#17533D",
+        pineLight: "#2D6A4D",
+        teal: "#167C78",
+        mint: "#CCE8D9",
+        berry: "#8F3152",
+        rose: "#F3DBE1",
+        lavender: "#E3DCF4",
+        snowWhite: "#FFFDF8",
+        inkNavy: "#10233E",
       },
       fontFamily: {
         display: ["'Cinzel'", "'Playfair Display'", "serif"],

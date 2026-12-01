@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { useParams } from "react-router-dom";
-import { AnimatePresence } from "framer-motion";
+import { AnimatePresence, MotionConfig } from "framer-motion";
 import { EVENT } from "../data/event";
 import { lookupInvitation } from "../lib/invitationService";
 import { InvitationProvider } from "../lib/InvitationContext";
@@ -16,7 +16,7 @@ import CountdownSection from "../components/CountdownSection";
 import EventDetails from "../components/EventDetails";
 import LocationSection from "../components/LocationSection";
 import GallerySection from "../components/GallerySection";
-import RsvpSection from "../components/RsvpSection";
+import WishesSection from "../components/WishesSection";
 import ClosingSection from "../components/ClosingSection";
 import Snowfall from "../components/Snowfall";
 import StatusPage from "./StatusPage";
@@ -110,32 +110,34 @@ export default function InvitationPage() {
   }
 
   return (
-    <InvitationProvider
-      value={{ guestName: state.guestName, token: state.token, isPersonal: state.isPersonal }}
-    >
-      <MusicProvider>
-        <AnimatePresence>
-          {!opened && <OpeningScreen key="opening" onOpen={() => setOpened(true)} />}
-        </AnimatePresence>
+    <MotionConfig reducedMotion="user">
+      <InvitationProvider
+        value={{ guestName: state.guestName, token: state.token, isPersonal: state.isPersonal }}
+      >
+        <MusicProvider>
+          <AnimatePresence>
+            {!opened && <OpeningScreen key="opening" onOpen={() => setOpened(true)} />}
+          </AnimatePresence>
 
-        {opened && <Snowfall />}
+          {opened && <Snowfall />}
 
-        {opened && (
-          <main>
-            <Hero />
-            <Greeting />
-            <ThemeSection />
-            <CountdownSection />
-            <EventDetails />
-            <LocationSection />
-            <GallerySection />
-            <RsvpSection />
-            <ClosingSection />
-            <MusicToggle />
-            <BackToTop />
-          </main>
-        )}
-      </MusicProvider>
-    </InvitationProvider>
+          {opened && (
+            <main>
+              <Hero />
+              <Greeting />
+              <ThemeSection />
+              <CountdownSection />
+              <EventDetails />
+              <LocationSection />
+              <GallerySection />
+              <WishesSection />
+              <ClosingSection />
+              <MusicToggle />
+              <BackToTop />
+            </main>
+          )}
+        </MusicProvider>
+      </InvitationProvider>
+    </MotionConfig>
   );
 }

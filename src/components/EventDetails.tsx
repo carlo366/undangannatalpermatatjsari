@@ -19,7 +19,7 @@ function StampCard({ name, role, photo }: { name: string; role: string; photo: s
 
 export default function EventDetails() {
   return (
-    <section className="parchment-dark-bg px-5 py-20 md:py-24">
+    <section className="parchment-dark-bg px-4 py-20 sm:px-5 md:py-24">
       <div className="max-w-2xl mx-auto">
         <Reveal className="text-center mb-10">
           <div className="ornament-rule mb-5">
@@ -29,10 +29,10 @@ export default function EventDetails() {
           <h2 className="font-display font-bold text-navy text-2xl md:text-3xl tracking-wide">{EVENT.name}</h2>
         </Reveal>
 
-        <Reveal delay={0.1} className="bg-parchment border border-gold/35 rounded-sm shadow-sm overflow-hidden mb-8">
+        <Reveal delay={0.1} className="mb-8 overflow-hidden rounded-2xl border border-gold/40 bg-white/80 shadow-xl shadow-navy/10">
           {/* Header */}
           <div className="navy-section px-6 py-4 text-center">
-            <p className="font-script text-snowWhite text-xl">{EVENT.theme}</p>
+            <p className="font-display text-sm font-bold leading-relaxed tracking-[0.12em] text-white sm:text-base">{EVENT.theme}</p>
           </div>
           {/* Details grid */}
           <div className="divide-y divide-gold/20">
@@ -43,9 +43,9 @@ export default function EventDetails() {
               { label: 'Alamat', value: EVENT.address },
               { label: 'Ayat Tema', value: EVENT.verseRef },
             ].map(item => (
-              <div key={item.label} className="flex gap-4 px-6 py-4">
-                <span className="font-sans text-xs font-semibold text-navy/70 uppercase tracking-widest min-w-[80px] mt-0.5">{item.label}</span>
-                <span className="font-body text-navy text-base leading-snug">{item.value}</span>
+              <div key={item.label} className="grid grid-cols-[5.5rem_minmax(0,1fr)] items-start gap-3 px-4 py-4 sm:flex sm:gap-4 sm:px-6">
+                <span className="mt-0.5 font-sans text-[10px] font-bold uppercase tracking-[0.12em] text-navy/75 sm:min-w-[5rem] sm:text-xs sm:tracking-widest">{item.label}</span>
+                <span className="min-w-0 break-words font-body text-sm leading-relaxed text-navy sm:text-base">{item.value}</span>
               </div>
             ))}
           </div>

@@ -4,7 +4,7 @@ import { Reveal } from "./Reveal";
 
 export default function LocationSection() {
   return (
-    <section className="parchment-bg px-5 py-20 md:py-24">
+    <section className="location-spectrum px-5 py-20 md:py-24">
       <div className="max-w-2xl mx-auto">
         <Reveal className="text-center mb-8">
           <div className="ornament-rule mx-auto mb-5 max-w-xs">
@@ -12,22 +12,21 @@ export default function LocationSection() {
           </div>
           <p className="font-script text-crimson text-2xl mb-1">Lokasi Acara</p>
           <h2 className="mb-4 font-display text-xl font-bold tracking-wide text-navy md:text-2xl">{EVENT.locationName}</h2>
-          <div className="mx-auto flex max-w-lg items-start gap-3 rounded-xl border border-gold/35 bg-white/55 px-5 py-4 text-left shadow-sm">
+          <div className="mx-auto flex max-w-lg items-start gap-3 rounded-2xl border border-teal/25 bg-white/75 px-5 py-4 text-left shadow-lg shadow-teal/5">
             <MapPin className="mt-0.5 shrink-0 text-crimson" size={18} />
             <div>
               <p className="mb-1 font-sans text-[10px] font-semibold uppercase tracking-[0.18em] text-navy/70">Alamat</p>
-              <p className="font-body text-sm leading-relaxed text-navy/90 md:text-base">{EVENT.address}</p>
+              <p className="break-words font-body text-sm leading-relaxed text-navy md:text-base">{EVENT.address}</p>
             </div>
           </div>
         </Reveal>
 
         <Reveal delay={0.1}>
-          <div className="mb-6 overflow-hidden rounded-2xl border border-gold/45 bg-white p-1.5 shadow-xl shadow-navy/10">
+          <div className="mb-6 overflow-hidden rounded-3xl border border-white bg-gradient-to-br from-teal/35 via-rose/45 to-lavender/55 p-1.5 shadow-2xl shadow-teal/10">
             <iframe
               title={`Peta ${EVENT.locationName}`}
               src={EVENT.mapsEmbedSrc}
-              className="w-full rounded-xl"
-              style={{ height: '320px', border: 0 }}
+              className="h-64 w-full rounded-xl border-0 sm:h-72 md:h-80"
               loading="lazy"
               referrerPolicy="no-referrer-when-downgrade"
             />

@@ -18,6 +18,6 @@ export const GALLERY_PHOTOS: GalleryPhoto[] = [
   {
     id: "pendeta",
     src: "/gallery/pendeta.jpeg",
-    alt: "Pdt. Eliya Sinuhaji, M.Th",
+    alt: "Latihan Tarian PERMATA",
   },
 ];
