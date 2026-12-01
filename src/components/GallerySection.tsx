@@ -1,15 +1,17 @@
 import { useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import { X, ChevronLeft, ChevronRight, Camera } from "lucide-react";
-import { GALLERY_PHOTOS } from "../data/gallery";
+import { GALLERY_ITEMS } from "../data/gallery";
 import { Reveal } from "./Reveal";
+
+const GALLERY_IMAGES = GALLERY_ITEMS.filter(item => item.type === "image");
 
 export default function GallerySection() {
   const [activeIndex, setActiveIndex] = useState<number | null>(null);
   const close = () => setActiveIndex(null);
-  const next = () => setActiveIndex(i => i === null || GALLERY_PHOTOS.length === 0 ? null : (i + 1) % GALLERY_PHOTOS.length);
-  const prev = () => setActiveIndex(i => i === null || GALLERY_PHOTOS.length === 0 ? null : (i - 1 + GALLERY_PHOTOS.length) % GALLERY_PHOTOS.length);
-  const activePhoto = activeIndex === null ? null : GALLERY_PHOTOS[activeIndex];
+  const next = () => setActiveIndex(i => i === null || GALLERY_IMAGES.length === 0 ? null : (i + 1) % GALLERY_IMAGES.length);
+  const prev = () => setActiveIndex(i => i === null || GALLERY_IMAGES.length === 0 ? null : (i - 1 + GALLERY_IMAGES.length) % GALLERY_IMAGES.length);
+  const activePhoto = activeIndex === null ? null : GALLERY_IMAGES[activeIndex];
 
   return (
     <section className="gallery-section gallery-spectrum relative overflow-hidden px-5 py-20 md:py-28">
@@ -39,34 +41,54 @@ export default function GallerySection() {
           <p className="mb-1 font-script text-crimson text-2xl">Galeri</p>
           <h2 className="font-display text-xl font-bold tracking-wide text-navy md:text-3xl">Momen Bersama</h2>
           <p className="mx-auto mt-3 max-w-md font-body text-sm leading-relaxed text-navy/80">
-            Kenangan indah perayaan Natal PERMATA Gideon.
+            Foto dan video persiapan perayaan Natal PERMATA Gideon.
           </p>
         </Reveal>
 
-        {GALLERY_PHOTOS.length > 0 ? (
+        {GALLERY_ITEMS.length > 0 ? (
           <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 md:gap-5">
-            {GALLERY_PHOTOS.map((photo, i) => (
-              <Reveal key={photo.id} delay={i * 0.08}>
-                <motion.button
-                  type="button"
-                  onClick={() => setActiveIndex(i)}
-                  whileHover={{ y: -6, scale: 1.02, rotate: i % 2 === 0 ? 1 : -1 }}
-                  whileTap={{ scale: 0.98 }}
-                  className={`gallery-photo gallery-photo--${["rose", "teal", "gold"][i % 3]} group relative block aspect-[4/5] w-full overflow-hidden rounded-2xl border bg-white/70 p-1.5 shadow-lg shadow-navy/10 focus-visible:outline-offset-4`}
-                  aria-label={`Lihat foto: ${photo.alt}`}
-                >
-                  <img
-                    src={photo.src}
-                    alt={photo.alt}
-                    loading="lazy"
-                    className="h-full w-full rounded-lg object-cover transition-transform duration-700 group-hover:scale-110"
-                  />
-                  <span className="absolute inset-x-1.5 bottom-1.5 rounded-b-xl bg-gradient-to-t from-navy/90 via-navy/65 to-transparent px-3 pb-3 pt-10 text-left font-body text-xs text-white transition-opacity duration-300 sm:text-sm sm:opacity-0 sm:group-hover:opacity-100">
-                    {photo.alt}
-                  </span>
-                </motion.button>
-              </Reveal>
-            ))}
+            {GALLERY_ITEMS.map((item, i) => {
+              const accent = ["rose", "teal", "gold"][i % 3];
+
+              return (
+                <Reveal key={item.id} delay={i * 0.08}>
+                  {item.type === "video" ? (
+                    <motion.article
+                      whileHover={{ y: -5, scale: 1.015 }}
+                      className={`gallery-photo gallery-photo--${accent} relative aspect-[4/5] overflow-hidden rounded-2xl border bg-navy shadow-lg shadow-navy/10`}
+                    >
+                      <video
+                        src={item.src}
+                        aria-label={item.alt}
+                        controls
+                        playsInline
+                        preload="metadata"
+                        className="absolute inset-0 h-full w-full object-cover"
+                      />
+                    </motion.article>
+                  ) : (
+                    <motion.button
+                      type="button"
+                      onClick={() => setActiveIndex(GALLERY_IMAGES.findIndex(image => image.id === item.id))}
+                      whileHover={{ y: -6, scale: 1.02, rotate: i % 2 === 0 ? 1 : -1 }}
+                      whileTap={{ scale: 0.98 }}
+                      className={`gallery-photo gallery-photo--${accent} group relative block aspect-[4/5] w-full overflow-hidden rounded-2xl border bg-white/70 p-1.5 shadow-lg shadow-navy/10 focus-visible:outline-offset-4`}
+                      aria-label={`Lihat foto: ${item.alt}`}
+                    >
+                      <img
+                        src={item.src}
+                        alt={item.alt}
+                        loading="lazy"
+                        className="h-full w-full rounded-lg object-cover transition-transform duration-700 group-hover:scale-110"
+                      />
+                      <span className="absolute inset-x-1.5 bottom-1.5 rounded-b-xl bg-gradient-to-t from-navy/90 via-navy/65 to-transparent px-3 pb-3 pt-10 text-left font-body text-xs text-white transition-opacity duration-300 sm:text-sm sm:opacity-0 sm:group-hover:opacity-100">
+                        {item.title}
+                      </span>
+                    </motion.button>
+                  )}
+                </Reveal>
+              );
+            })}
           </div>
         ) : (
           <Reveal delay={0.1}>

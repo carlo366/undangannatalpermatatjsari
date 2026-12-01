@@ -79,8 +79,8 @@ export default function Hero() {
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: 0.2, duration: 0.8 }}
-              className="hero-title mb-1 font-script leading-none"
-              style={{ fontSize: 'clamp(3.2rem, 14vw, 5.5rem)', textShadow: '1px 2px 8px rgba(16,35,62,0.16)' }}
+              className="christmas-wordmark hero-title mb-1 font-script"
+              style={{ textShadow: '1px 2px 8px rgba(16,35,62,0.16)' }}
             >
               Christmas
             </motion.h1>

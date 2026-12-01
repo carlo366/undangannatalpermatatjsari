@@ -40,14 +40,15 @@ npm run dev
 
 Buka `http://localhost:5173`.
 
-## Logo, musik, dan foto galeri
+## Logo, musik, serta foto dan video galeri
 
 - Logo PERMATA dan GBKP serta foto Pdt. Eliya disimpan secara lokal di `public/assets/`.
 - Musik latar menggunakan `public/assets/the_mountain-christmas-637784.mp3` dan mulai diputar setelah tombol **Buka Undangan** ditekan.
 - Efek salju berjalan halus setelah undangan dibuka dan mengikuti pengaturan reduced motion perangkat.
 - Alamat acara ditampilkan sebagai `Sempakata, Kec. Medan Selayang, Kota Medan, Sumatera Utara 20133, Indonesia`.
-- Letakkan foto acara di `public/gallery/`, lalu daftarkan masing-masing foto di array `GALLERY_PHOTOS` pada `src/data/gallery.ts` dengan path `/gallery/nama-foto.jpg` dan teks alt. Galeri tidak mengambil foto dari Unsplash atau sumber eksternal.
-- Contoh entri: `{ id: "foto-1", src: "/gallery/foto-1.jpg", alt: "Momen kebersamaan" }`.
+- Letakkan foto atau video acara di `public/gallery/`, lalu daftarkan masing-masing media di array `GALLERY_ITEMS` pada `src/data/gallery.ts`. Foto dibuka melalui lightbox, sedangkan video memiliki kontrol putar langsung di galeri.
+- Contoh foto: `{ id: "foto-1", type: "image", src: "/gallery/foto-1.jpg", title: "Momen kebersamaan", alt: "Momen kebersamaan" }`.
+- Video latihan drama `latihandrama.mp4` dan `latihandrama2.mp4` sudah ditambahkan ke galeri.
 - Folder `public` berarti aset disajikan oleh website. Foto tidak diunggah ke layanan pihak ketiga, tetapi akan bisa dilihat pengunjung setelah website di-deploy. Jangan taruh foto yang bersifat pribadi di sana.
 
 ## Mencoba undangan personal (data contoh)

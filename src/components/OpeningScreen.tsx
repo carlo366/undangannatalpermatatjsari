@@ -131,8 +131,7 @@ export default function OpeningScreen({ onOpen }: { onOpen: () => void }) {
           initial={{ opacity: 0, scale: 0.9 }}
           animate={{ opacity: 1, scale: 1 }}
           transition={{ delay: 0.6, duration: 0.8, ease: "easeOut" }}
-          className="opening-title font-script mb-1 leading-none"
-          style={{ fontSize: 'clamp(3.5rem, 16vw, 7rem)' }}
+          className="christmas-wordmark opening-title font-script mb-1"
         >
           Christmas
         </motion.h1>

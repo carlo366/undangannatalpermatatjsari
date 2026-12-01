@@ -1,23 +1,63 @@
 import { EVENT } from "../data/event";
 import { Reveal } from "./Reveal";
-import { motion } from "framer-motion";
+import { motion, useReducedMotion } from "framer-motion";
 
-function StampCard({ name, role, photo }: { name: string; role: string; photo: string }) {
+function StampCard({ name, role, photo, delay }: { name: string; role: string; photo: string; delay: number }) {
+  const reduceMotion = useReducedMotion();
+
   return (
     <motion.article
-      whileHover={{ y: -5 }}
-      className="w-44 rounded-2xl border border-gold/40 bg-white/60 p-2.5 text-left shadow-md shadow-navy/5 transition-shadow hover:shadow-xl hover:shadow-navy/10"
+      initial={reduceMotion ? false : { opacity: 0, y: 18 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: true, amount: 0.35 }}
+      transition={{ duration: reduceMotion ? 0 : 0.6, delay: reduceMotion ? 0 : delay, ease: [0.22, 1, 0.36, 1] }}
+      whileHover={reduceMotion ? undefined : { y: -4, scale: 1.01 }}
+      className="speaker-card group mx-auto grid w-full max-w-md grid-cols-[7rem_minmax(0,1fr)] overflow-hidden rounded-2xl border border-gold/45 bg-white/65 text-left shadow-xl shadow-navy/10 sm:grid-cols-[8.5rem_minmax(0,1fr)]"
     >
-      <div className="relative mb-3 aspect-[4/5] overflow-hidden rounded-xl border border-gold/25 bg-parchmentDeep">
-        <img src={photo} alt={name} loading="lazy" className="h-full w-full object-cover object-[50%_25%] transition-transform duration-500 hover:scale-105" />
+      <div className="relative min-h-48 overflow-hidden bg-parchmentDeep sm:min-h-56">
+        <img
+          src={photo}
+          alt={name}
+          loading="lazy"
+          className="absolute inset-0 h-full w-full object-cover object-[50%_25%] transition-transform duration-700 group-hover:scale-105"
+        />
+        <div className="absolute inset-x-0 bottom-0 h-20 bg-gradient-to-t from-navy/45 to-transparent" />
       </div>
-      <p className="mb-1 font-sans text-[10px] font-semibold uppercase tracking-[0.18em] text-crimson">{role}</p>
-      <p className="min-h-10 font-display text-sm font-semibold leading-snug text-navy">{name}</p>
+      <div className="flex min-w-0 flex-col justify-center px-4 py-5 sm:px-6 sm:py-6">
+        <motion.span
+          initial={reduceMotion ? false : { opacity: 0, x: 10 }}
+          whileInView={{ opacity: 1, x: 0 }}
+          viewport={{ once: true }}
+          transition={{ duration: reduceMotion ? 0 : 0.45, delay: reduceMotion ? 0 : delay + 0.12 }}
+          className="mb-3 inline-flex w-fit max-w-full rounded-full bg-gold/15 px-3 py-1 font-sans text-[10px] font-semibold uppercase tracking-[0.16em] text-crimson"
+        >
+          {role}
+        </motion.span>
+        <motion.h4
+          initial={reduceMotion ? false : { opacity: 0, y: 8 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          transition={{ duration: reduceMotion ? 0 : 0.5, delay: reduceMotion ? 0 : delay + 0.2 }}
+          className="break-words font-display text-base font-semibold leading-snug text-navy sm:text-lg"
+        >
+          {name}
+        </motion.h4>
+        <motion.span
+          aria-hidden="true"
+          className="mt-4 h-1 w-12 origin-left rounded-full bg-gradient-to-r from-teal via-gold to-berry"
+          initial={reduceMotion ? false : { scaleX: 0 }}
+          whileInView={{ scaleX: 1 }}
+          viewport={{ once: true }}
+          transition={{ duration: reduceMotion ? 0 : 0.55, delay: reduceMotion ? 0 : delay + 0.28 }}
+        />
+      </div>
     </motion.article>
   );
 }
 
 export default function EventDetails() {
+  const reduceMotion = useReducedMotion();
+
   return (
     <section className="parchment-dark-bg px-4 py-20 sm:px-5 md:py-24">
       <div className="max-w-2xl mx-auto">
@@ -61,33 +101,41 @@ export default function EventDetails() {
 
           {/* Preacher */}
           <motion.div
-            whileHover={{ y: -4 }}
-            className="mx-auto mb-10 grid max-w-md grid-cols-[8.5rem_1fr] overflow-hidden rounded-2xl border border-gold/45 bg-white/55 text-left shadow-xl shadow-navy/10"
+            whileHover={reduceMotion ? undefined : { y: -4, scale: 1.01 }}
+            className="speaker-card group mx-auto mb-10 grid max-w-md grid-cols-[7rem_minmax(0,1fr)] overflow-hidden rounded-2xl border border-gold/45 bg-white/65 text-left shadow-xl shadow-navy/10 sm:grid-cols-[8.5rem_minmax(0,1fr)]"
           >
-            <div className="relative min-h-56 overflow-hidden">
+            <div className="relative min-h-48 overflow-hidden sm:min-h-56">
               <img
                 src={EVENT.preacher.photo}
                 alt={EVENT.preacher.name}
                 loading="lazy"
-                className="absolute inset-0 h-full w-full object-cover object-[50%_18%]"
+                className="absolute inset-0 h-full w-full object-cover object-[50%_18%] transition-transform duration-700 group-hover:scale-105"
               />
               <div className="absolute inset-x-0 bottom-0 h-16 bg-gradient-to-t from-navy/30 to-transparent" />
             </div>
-            <div className="flex flex-col justify-center px-4 py-6 sm:px-6">
+            <div className="flex min-w-0 flex-col justify-center px-4 py-5 sm:px-6 sm:py-6">
               <span className="mb-3 inline-flex w-fit rounded-full bg-gold/15 px-3 py-1 font-sans text-[10px] font-semibold uppercase tracking-[0.18em] text-crimson">
                 {EVENT.preacher.role}
               </span>
-              <p className="font-display text-lg font-semibold leading-snug text-navy sm:text-xl">{EVENT.preacher.name}</p>
-              <span className="mt-4 h-px w-12 bg-gold/70" aria-hidden="true" />
+              <motion.p
+                initial={reduceMotion ? false : { opacity: 0, y: 8 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true }}
+                transition={{ duration: reduceMotion ? 0 : 0.5, delay: reduceMotion ? 0 : 0.15 }}
+                className="break-words font-display text-lg font-semibold leading-snug text-navy sm:text-xl"
+              >
+                {EVENT.preacher.name}
+              </motion.p>
+              <span className="mt-4 h-1 w-12 rounded-full bg-gradient-to-r from-teal via-gold to-berry" aria-hidden="true" />
               <p className="mt-3 font-body text-xs leading-relaxed text-navy/80">Melayani dalam perayaan Natal PERMATA Gideon 2026</p>
             </div>
           </motion.div>
 
           {/* Special guests */}
           <p className="mb-5 font-display text-xs font-semibold uppercase tracking-[0.2em] text-navy/70">Bintang Tamu</p>
-          <div className="flex flex-wrap justify-center gap-4">
-            {EVENT.specialGuests.map(g => (
-              <StampCard key={g.name} name={g.name} role={g.role} photo={g.photo} />
+          <div className="grid gap-4">
+            {EVENT.specialGuests.map((g, index) => (
+              <StampCard key={g.name} name={g.name} role={g.role} photo={g.photo} delay={index * 0.12} />
             ))}
           </div>
         </Reveal>
