@@ -4,6 +4,7 @@ interface MusicContextValue {
   isPlaying: boolean;
   hasStarted: boolean;
   start: () => Promise<void>;
+  pause: () => void;
   toggle: () => Promise<void>;
 }
 
@@ -28,13 +29,19 @@ export function MusicProvider({ children }: { children: ReactNode }) {
     }
   }
 
+  function pause() {
+    const audio = audioRef.current;
+    if (!audio) return;
+    audio.pause();
+    setIsPlaying(false);
+  }
+
   async function toggle() {
     const audio = audioRef.current;
     if (!audio) return;
 
     if (isPlaying) {
-      audio.pause();
-      setIsPlaying(false);
+      pause();
     } else {
       try {
         await audio.play();
@@ -46,7 +53,7 @@ export function MusicProvider({ children }: { children: ReactNode }) {
   }
 
   return (
-    <MusicContext.Provider value={{ isPlaying, hasStarted, start, toggle }}>
+    <MusicContext.Provider value={{ isPlaying, hasStarted, start, pause, toggle }}>
       <audio ref={audioRef} src="/assets/the_mountain-christmas-637784.mp3" loop preload="none" />
       {children}
     </MusicContext.Provider>

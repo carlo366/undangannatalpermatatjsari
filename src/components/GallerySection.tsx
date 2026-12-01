@@ -1,17 +1,34 @@
-import { useState } from "react";
+import { useRef, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import { X, ChevronLeft, ChevronRight, Camera } from "lucide-react";
 import { GALLERY_ITEMS } from "../data/gallery";
+import { useMusic } from "../lib/MusicContext";
 import { Reveal } from "./Reveal";
 
 const GALLERY_IMAGES = GALLERY_ITEMS.filter(item => item.type === "image");
 
 export default function GallerySection() {
+  const { isPlaying, pause, start } = useMusic();
   const [activeIndex, setActiveIndex] = useState<number | null>(null);
+  const resumeMusicAfterVideoRef = useRef(false);
   const close = () => setActiveIndex(null);
   const next = () => setActiveIndex(i => i === null || GALLERY_IMAGES.length === 0 ? null : (i + 1) % GALLERY_IMAGES.length);
   const prev = () => setActiveIndex(i => i === null || GALLERY_IMAGES.length === 0 ? null : (i - 1 + GALLERY_IMAGES.length) % GALLERY_IMAGES.length);
   const activePhoto = activeIndex === null ? null : GALLERY_IMAGES[activeIndex];
+
+  function handleVideoPlay() {
+    if (isPlaying) {
+      resumeMusicAfterVideoRef.current = true;
+      pause();
+    }
+  }
+
+  function handleVideoStop() {
+    if (resumeMusicAfterVideoRef.current) {
+      resumeMusicAfterVideoRef.current = false;
+      void start();
+    }
+  }
 
   return (
     <section className="gallery-section gallery-spectrum relative overflow-hidden px-5 py-20 md:py-28">
@@ -46,7 +63,7 @@ export default function GallerySection() {
         </Reveal>
 
         {GALLERY_ITEMS.length > 0 ? (
-          <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 md:gap-5">
+          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 md:gap-5 lg:grid-cols-3">
             {GALLERY_ITEMS.map((item, i) => {
               const accent = ["rose", "teal", "gold"][i % 3];
 
@@ -55,7 +72,7 @@ export default function GallerySection() {
                   {item.type === "video" ? (
                     <motion.article
                       whileHover={{ y: -5, scale: 1.015 }}
-                      className={`gallery-photo gallery-photo--${accent} relative aspect-[4/5] overflow-hidden rounded-2xl border bg-navy shadow-lg shadow-navy/10`}
+                      className={`gallery-photo gallery-photo--${accent} relative aspect-[4/5] w-full max-w-full overflow-hidden rounded-2xl border bg-navy shadow-lg shadow-navy/10`}
                     >
                       <video
                         src={item.src}
@@ -63,6 +80,9 @@ export default function GallerySection() {
                         controls
                         playsInline
                         preload="metadata"
+                        onPlay={handleVideoPlay}
+                        onPause={handleVideoStop}
+                        onEnded={handleVideoStop}
                         className="absolute inset-0 h-full w-full object-cover"
                       />
                     </motion.article>

@@ -42,4 +42,11 @@ export const GALLERY_ITEMS: GalleryItem[] = [
     title: "Latihan Drama 2",
     alt: "Video cuplikan kedua latihan drama PERMATA Gideon",
   },
+  {
+    id: "tarian",
+    type: "video",
+    src: "/gallery/Tarian.mp4",
+    title: "Latihan Tarian",
+    alt: "Video latihan tarian PERMATA Gideon",
+  },
 ];
