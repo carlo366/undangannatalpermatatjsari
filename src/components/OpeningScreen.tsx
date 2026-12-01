@@ -62,7 +62,7 @@ export default function OpeningScreen({ onOpen }: { onOpen: () => void }) {
 
   return (
     <motion.div
-      className="opening-canvas fixed inset-0 z-50 flex flex-col overflow-y-auto"
+      className="opening-canvas fixed inset-0 z-50 flex flex-col overflow-x-hidden overflow-y-auto"
       exit={{ opacity: 0, transition: { duration: 0.8, ease: "easeInOut" } }}
     >
       <motion.div
