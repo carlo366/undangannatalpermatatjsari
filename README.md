@@ -55,24 +55,20 @@ Buka `http://localhost:5173`.
 
 | Token        | Nama Penerima     | Status   |
 |--------------|-------------------|----------|
-| `a8f92k3d`   | Carlo Sembiring   | Aktif    |
-| `b7d31x9m`   | Danang Wijaya     | Aktif    |
-| `c4e82m5p`   | Keluarga Ginting  | Aktif    |
-| `d9f21p6q`   | Pendeta Eliya     | Aktif    |
-| `nonaktif1`  | Contoh Nonaktif   | Nonaktif |
+| `bandar-meriah` | Permata Runggun Bandar Meriah | Aktif |
+| `gbkp-km-7`     | Permata Runggun GBKP KM 7     | Aktif |
 
-Contoh: `http://localhost:5173/i/a8f92k3d`
+Contoh: `http://localhost:5173/i/bandar-meriah`
 
 Token acak apa pun yang tidak terdaftar akan menampilkan halaman
 "Undangan Tidak Ditemukan".
 
-## Tautan dengan nama penerima
+## Format tautan undangan
 
-Anda juga dapat membuat tautan nama langsung, tanpa token, dengan format
-`http://localhost:5173/nama-penerima`. Contoh:
-`http://localhost:5173/permata-mkl` akan menampilkan sapaan **PERMATA MKL**.
-Gunakan tanda hubung untuk memisahkan kata. Tautan ber-token seperti
-`/i/a8f92k3d` tetap menampilkan nama penerima pada undangan.
+Undangan personal hanya dapat dibuka melalui token pada jalur:
+`http://localhost:5173/i/nama-token`. Jalur lama seperti
+`http://localhost:5173/nama-penerima` tidak lagi ditampilkan sebagai undangan
+personal.
 
 ## Build untuk produksi
 
@@ -81,8 +77,8 @@ npm run build
 ```
 
 Hasil build ada di folder `dist/`, siap di-deploy ke Vercel.
-`vercel.json` mengatur agar tautan undangan seperti `/i/token` dan `/:nama-tamu`
-tetap membuka aplikasi React saat diakses langsung.
+`vercel.json` mengatur agar tautan undangan seperti `/i/token` tetap membuka
+aplikasi React saat diakses langsung. Jalur `/nama-penerima` dinonaktifkan.
 
 ## Struktur data
 

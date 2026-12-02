@@ -9,7 +9,7 @@ export interface Invitation {
 }
 
 
-const guests = [
+export const MOCK_INVITATIONS: Invitation[] = [
   { id: "1", token: "bandar-meriah", guestName: "Permata Runggun Bandar Meriah", isActive: true, createdAt: "2026-11-01" },
   { id: "2", token: "bangun-mulia", guestName: "Permata Runggun Bangun Mulia", isActive: true, createdAt: "2026-11-01" },
   { id: "3", token: "batang-serangan", guestName: "Permata Runggun Batang Serangan", isActive: true, createdAt: "2026-11-01" },

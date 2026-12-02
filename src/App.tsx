@@ -7,7 +7,6 @@ export default function App() {
     <Routes>
       <Route path="/" element={<InvitationPage />} />
       <Route path="/i/:token" element={<InvitationPage />} />
-      <Route path="/:guestSlug" element={<InvitationPage />} />
       <Route
         path="*"
         element={

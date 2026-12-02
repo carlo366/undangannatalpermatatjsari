@@ -27,23 +27,8 @@ type LoadState =
   | { kind: "not_found" }
   | { kind: "inactive" };
 
-function formatGuestName(slug: string) {
-  const acronyms = new Set(["gbkp", "mkl", "permata"]);
-  const words = slug.split(/[-_\s]+/).filter(Boolean);
-
-  if (words.length === 0) return EVENT.defaultGuestName;
-
-  return words
-    .map(word => {
-      const normalized = word.toLowerCase();
-      if (acronyms.has(normalized)) return normalized.toUpperCase();
-      return normalized.charAt(0).toUpperCase() + normalized.slice(1);
-    })
-    .join(" ");
-}
-
 export default function InvitationPage() {
-  const { token, guestSlug } = useParams<{ token?: string; guestSlug?: string }>();
+  const { token } = useParams<{ token?: string }>();
   const [state, setState] = useState<LoadState>({ kind: "loading" });
   const [opened, setOpened] = useState(false);
 
@@ -51,16 +36,6 @@ export default function InvitationPage() {
     let cancelled = false;
     setState({ kind: "loading" });
     setOpened(false);
-
-    if (!token && guestSlug) {
-      setState({
-        kind: "ready",
-        guestName: formatGuestName(guestSlug),
-        token: null,
-        isPersonal: false,
-      });
-      return;
-    }
 
     if (!token) {
       setState({ kind: "ready", guestName: EVENT.defaultGuestName, token: null, isPersonal: false });
@@ -81,7 +56,7 @@ export default function InvitationPage() {
     return () => {
       cancelled = true;
     };
-  }, [guestSlug, token]);
+  }, [token]);
 
   if (state.kind === "loading") {
     return (
