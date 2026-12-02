@@ -51,6 +51,8 @@ export default function InvitationPage() {
       } else {
         setState({ kind: "not_found" });
       }
+    }).catch(() => {
+      if (!cancelled) setState({ kind: "not_found" });
     });
 
     return () => {

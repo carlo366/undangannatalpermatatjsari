@@ -5,8 +5,8 @@ Website undangan digital untuk acara **Natal PERMATA Gideon 2026** dengan tema
 
 ## Status pengerjaan
 
-- Undangan publik: **selesai** dengan nama/token tamu contoh di
-  `src/data/mockInvitations.ts`.
+- Undangan publik: **selesai** dengan nama/token tamu di
+  `public/invitations.csv`.
 - Buku ucapan Natal: terhubung langsung ke Google Spreadsheet melalui Google
   Apps Script Web App. Ucapan dibaca saat undangan dibuka, diperbarui setiap
   menit saat halaman aktif, dan dimuat ulang setelah form berhasil dikirim.
@@ -83,7 +83,7 @@ aplikasi React saat diakses langsung. Jalur `/nama-penerima` dinonaktifkan.
 ## Struktur data
 
 - `src/lib/invitationService.ts` — pencarian nama penerima berdasarkan token
-  (saat ini masih memakai daftar contoh).
+  dari `public/invitations.csv`.
 - `src/lib/wishesService.ts` — akses baca/tambah ucapan ke Apps Script.
 - `src/data/event.ts` — nilai acara statis.
 - `src/lib/MusicContext.tsx` — mengatur pemutaran musik lokal setelah penerima
